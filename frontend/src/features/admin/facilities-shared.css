@@ -1,0 +1,67 @@
+.facilities-inventory-page .facilities-summary-grid,
+.facilities-assignment-page .facilities-summary-grid,
+.equipment-availability-feature .facilities-summary-grid,
+.borrow-equipment-feature .facilities-summary-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 8px;
+}
+
+.facilities-inventory-page .facilities-summary-card,
+.facilities-assignment-page .facilities-summary-card,
+.equipment-availability-feature .facilities-summary-card,
+.borrow-equipment-feature .facilities-summary-card {
+  display: flex;
+  min-width: 0;
+  min-height: 68px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.equipment-availability-feature .facilities-summary-card {
+  border-color: var(--ea-border);
+  background: var(--ea-panel);
+}
+
+.equipment-availability-feature .facilities-summary-card strong,
+.borrow-equipment-feature .facilities-summary-card strong {
+  margin-left: auto;
+}
+
+.facilities-assignment-page .fa-summary-hint {
+  align-self: center;
+}
+
+.facilities-inventory-page .facilities-summary-grid {
+  margin-bottom: 0;
+}
+
+.facilities-assignment-page .facilities-summary-grid,
+.equipment-availability-feature .facilities-summary-grid,
+.borrow-equipment-feature .facilities-summary-grid {
+  margin-bottom: 12px;
+}
+
+.facilities-inventory-page .facilities-filter-row,
+.facilities-assignment-page .facilities-filter-row,
+.equipment-availability-feature .facilities-filter-row,
+.borrow-equipment-feature .facilities-filter-row {
+  gap: 8px;
+}
+
+button.facilities-summary-card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--admin-green) 28%, transparent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .facilities-inventory-page .facilities-summary-card,
+  .facilities-assignment-page .facilities-summary-card,
+  .equipment-availability-feature .facilities-summary-card,
+  .borrow-equipment-feature .facilities-summary-card {
+    min-height: 64px;
+    padding: 9px 10px;
+  }
+}

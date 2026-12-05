@@ -1,0 +1,56 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime uploads and generated files
+backend/public/uploads/
+backend/backups/
+backend/db-exports/
+node_modules/
+
+# Database files; only versioned migrations are committed
+*.sql
+!backend/migrations/*.sql
+
+# Logs and local tooling
+logs/
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary and test files
+test-*.mjs
+test-*.js
+check-*.mjs
+temp-*.mjs
+temp-*.js
+temp_*.js
+tmp_*.js
+tmp_*.html
+tmp_*.cjs
+*-backup.html
+
+# Utility files
+cookies.txt
+headers.txt
+users_list.txt
+
+# Import/export temporary files
+inserts-only.sql
+import-*.bat
+credentials.csv
+credentials.csv.*.tmp
+node_modules/
+node_modules/
+node_modules/
+node_modules/
+.env
+credentials.csv*
+backend/img/*.xlsx
+curl
+backend/backups/
+*.sql.gz

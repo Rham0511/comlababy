@@ -1,0 +1,3984 @@
+/* Student portal light theme and mobile dashboard polish. */
+html.theme-light body.app-shell.student-portal {
+  --student-surface: #ffffff;
+  --student-surface-soft: #f6fbf7;
+  --student-border: #d5e5da;
+  --student-ink: #173326;
+  --student-muted: #587064;
+  background: #edf4ef !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal::before,
+html.theme-light body.app-shell.student-portal::after {
+  display: none !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container,
+html.theme-light body.app-shell.student-portal > .page-shell {
+  background: linear-gradient(180deg, #f3f8f4 0%, #edf4ef 100%) !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container > .page-shell,
+html.theme-light body.app-shell.student-portal main.page-shell {
+  box-sizing: border-box;
+  padding-right: clamp(.8rem, 3vw, 1.4rem) !important;
+  padding-left: clamp(.8rem, 3vw, 1.4rem) !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container :is(
+  .section-shell,
+  .glass-card,
+  .profile-card,
+  .profile-shell,
+  .profile-photo-panel,
+  .form-section,
+  .panel-card,
+  .borrow-modal,
+  .borrow-inventory-card,
+  .borrow-equipment-option,
+  .borrow-qr-result,
+  .detail-item
+) {
+  border: 1px solid var(--student-border) !important;
+  border-radius: 1.1rem !important;
+  background: var(--student-surface) !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .07) !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal > .page-shell :is(
+  .panel-card,
+  .section-shell,
+  .glass-card,
+  .borrow-inventory-card,
+  .borrow-equipment-option,
+  .borrow-qr-result,
+  .detail-item
+) {
+  border: 1px solid var(--student-border) !important;
+  border-radius: 1.1rem !important;
+  background: var(--student-surface) !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .07) !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container :is(
+  h1, h2, h3, h4, h5, h6, .section-header h3, .profile-card-title
+) {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal > .page-shell :is(h1, h2, h3, h4, h5, h6) {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container :is(
+  .section-header p,
+  .dashboard-kpi-description,
+  .student-page-subtitle,
+  .muted,
+  .text-slate-400,
+  .text-slate-500
+) {
+  color: var(--student-muted) !important;
+}
+
+html.theme-light body.app-shell.student-portal > .page-shell :is(.text-slate-400, .text-slate-500, .muted) {
+  color: var(--student-muted) !important;
+}
+
+/* Replace the old heavy charcoal outlines applied to every student surface. */
+html.theme-light body.app-shell.student-portal .main-container.theme-light :is(
+  .summary-card,
+  .card,
+  .section-shell,
+  .filter-control,
+  .table-shell,
+  .glass-card,
+  .panel-card,
+  .profile-card,
+  .profile-shell,
+  .profile-photo-panel,
+  .detail-item,
+  .form-section,
+  .radio-card,
+  .option-card,
+  .borrow-equipment-option,
+  .borrow-inventory-card,
+  .borrow-qr-result,
+  .borrow-qr-scan-button,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  table th,
+  table td,
+  [class*="-card"]:not([class*="icon"]):not([class*="badge"]),
+  [class~="border"],
+  [class~="border-2"],
+  [class~="border-4"],
+  [class~="border-8"],
+  [style*="border"],
+  .student-page-user,
+  .student-page-user-initials
+) {
+  border-width: 1px !important;
+  border-color: var(--student-border) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light :is(
+  .panel-card,
+  .borrow-inventory-card,
+  .borrow-equipment-option,
+  .borrow-qr-result,
+  .borrow-qr-scan-button,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  [class~="border"],
+  [class~="border-2"],
+  [style*="border"]
+) {
+  border-width: 1px !important;
+  border-color: var(--student-border) !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container :is(input, select, textarea) {
+  border-color: #cbded1 !important;
+  background-color: #ffffff !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-borrow-equipment-page > .page-shell :is(input, select, textarea) {
+  border-color: #cbded1 !important;
+  background-color: #ffffff !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container :is(input, textarea)::placeholder {
+  color: #71877a !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .borrow-btn {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #14834b !important;
+  border-radius: .85rem !important;
+  background: linear-gradient(135deg, #1eaa61, #13824a) !important;
+  box-shadow: 0 6px 15px rgba(20, 131, 75, .16) !important;
+  color: #ffffff !important;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .borrow-btn.secondary {
+  border-color: #cbded1 !important;
+  background: #f5faf6 !important;
+  box-shadow: none !important;
+  color: #1c6540 !important;
+}
+
+html.theme-light body.app-shell.student-borrow-equipment-page > .page-shell .borrow-btn.secondary {
+  border-color: #cbded1 !important;
+  background: #f5faf6 !important;
+  box-shadow: none !important;
+  color: #1c6540 !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .table-shell {
+  overflow-x: auto;
+  border-color: var(--student-border) !important;
+  background: #ffffff !important;
+  box-shadow: 0 5px 18px rgba(31, 75, 48, .05) !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .modern-table :is(th, td) {
+  border-color: #e0ebe3 !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .modern-table tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .modern-table tbody tr:hover {
+  background: #f7fbf8 !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .modern-table tbody td {
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal .main-container .modern-table tbody td::before {
+  color: #18824d !important;
+}
+
+/* Keep the My PC Station usage history readable on narrow screens. */
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1rem !important;
+  background: #f6fbf7 !important;
+  padding: .45rem !important;
+  scrollbar-color: #a8cbb2 #edf4ef;
+}
+
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table {
+  border-collapse: separate !important;
+  border-spacing: 0 .55rem !important;
+}
+
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody tr {
+  border: 1px solid #d5e5da !important;
+  border-radius: .9rem !important;
+  background: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(31, 75, 48, .055) !important;
+}
+
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td {
+  border-color: #e4eee7 !important;
+  border-width: 1px !important;
+  background: transparent !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-cell-label {
+  color: #23834d !important;
+  font-weight: 750;
+}
+
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value {
+  color: #20392c !important;
+}
+
+html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value small {
+  color: #64796c !important;
+}
+
+@media (max-width: 640px) {
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll {
+    overflow-x: hidden !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody {
+    gap: .6rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody tr {
+    gap: .12rem .5rem !important;
+    padding: .55rem .7rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td {
+    border: 0 !important;
+    padding: .28rem .1rem !important;
+    line-height: 1.4 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(2) {
+    border-top: 1px solid #e8f0ea !important;
+    border-bottom: 1px solid #e8f0ea !important;
+    padding-top: .4rem !important;
+    padding-bottom: .4rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-cell-label {
+    font-size: .54rem !important;
+    letter-spacing: .055em !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value {
+    font-size: .7rem !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Match the student borrow flow to the shared light theme. */
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-content-grid > .panel-card {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1.15rem !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .07) !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-tab-switcher,
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .report-tabs {
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 3px solid #dce8df !important;
+  border-radius: 1.35rem !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-tab-button,
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .report-tab {
+  display: inline-flex !important;
+  min-height: 2.85rem !important;
+  flex: 1 1 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .5rem !important;
+  border: 0 !important;
+  border-right: 2px solid #dce8df !important;
+  border-radius: 0 !important;
+  padding: .5rem .85rem !important;
+  background: #ffffff !important;
+  color: #17613b !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-tab-button:last-child,
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .report-tab:last-child {
+  border-right-color: transparent !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-tab-button[aria-selected="true"],
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .report-tab.is-active {
+  border: 3px solid #16834a !important;
+  border-right: 3px solid #16834a !important;
+  border-radius: 1.1rem !important;
+  background: #ffffff !important;
+  color: #17613b !important;
+  box-shadow: 0 1px 3px rgba(22, 131, 74, .08) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-section-title {
+  border: 1px solid #d5e5da !important;
+  border-radius: .9rem !important;
+  background: linear-gradient(110deg, #edf6ef, #f8fbf9) !important;
+  box-shadow: none !important;
+  color: #245c3a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-section-title i {
+  border: 1px solid #c5dfcd !important;
+  border-radius: .7rem !important;
+  background: #e8f3eb !important;
+  color: #247044 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-form-field label {
+  color: #34483a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-form-field :is(
+  input:not([type="checkbox"]), select, textarea
+) {
+  border: 1px solid #cbded1 !important;
+  border-radius: .85rem !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 1px 2px rgba(31, 75, 48, .04) !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-form-field :is(
+  input:not([type="checkbox"]), select, textarea
+)::placeholder {
+  color: #71877a !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-form-field :is(
+  input:not([type="checkbox"]), select, textarea
+):focus {
+  border-color: #4b9b65 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(34, 110, 61, .12) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-quick-actions .borrow-qr-scan-button {
+  border: 1px solid #b9d9c2 !important;
+  border-radius: .85rem !important;
+  background: #edf6ef !important;
+  box-shadow: none !important;
+  color: #245c3a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-quick-actions .borrow-qr-scan-button:hover {
+  background: #e3f1e7 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #selectedEquipmentCount {
+  color: #587064 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #equipmentSelectionList {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1rem !important;
+  background: #f6fbf7 !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #equipmentSelectionList > [role="status"] {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option {
+  border: 1px solid #d5e5da !important;
+  border-radius: .9rem !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(31, 75, 48, .035) !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option:hover {
+  border-color: #b9d9c2 !important;
+  background: #f4faf5 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option input[type="checkbox"] {
+  accent-color: #16834b;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option-details .borrow-equipment-name {
+  color: #20392c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option-details > span {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option-status {
+  color: #16834b !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-equipment-option-status.text-amber-200 {
+  color: #8a5a0a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-form-grid > .borrow-form-field > p:not(#selectedEquipmentCount) {
+  border: 1px solid #d5e5da !important;
+  border-radius: .85rem !important;
+  background: #f2f8f3 !important;
+  color: #405747 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-action-row {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1rem !important;
+  background: rgba(255, 255, 255, .96) !important;
+  box-shadow: 0 6px 18px rgba(31, 75, 48, .08) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-action-row .borrow-btn:not(.secondary) {
+  border: 1px solid #14834b !important;
+  border-radius: .85rem !important;
+  background: linear-gradient(135deg, #1eaa61, #13824a) !important;
+  color: #ffffff !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light .borrow-action-row .borrow-btn.secondary {
+  border: 1px solid #cbded1 !important;
+  border-radius: .85rem !important;
+  background: #f5faf6 !important;
+  color: #1c6540 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-heading {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .panel-body > div:first-child p {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-filter {
+  border: 1px solid #cbded1 !important;
+  background: #ffffff !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-filter::placeholder {
+  color: #71877a !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-filter:focus {
+  border-color: #4b9b65 !important;
+  box-shadow: 0 0 0 3px rgba(34, 110, 61, .12) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table-wrap {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1rem !important;
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table th {
+  border-color: #dce8df !important;
+  background: #edf6ef !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table td {
+  border-color: #e4eee7 !important;
+  background: #ffffff !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-results {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody tr:nth-child(even) {
+  background: #f8fbf9 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody tr:hover {
+  background: #f1f8f3 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-meta,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-date-meta,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-explanation {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.pending,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.overdue,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.pending-replacement {
+  border-color: #efd995 !important;
+  background: #fff7df !important;
+  color: #805b08 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.borrowed,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.approved,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.returned {
+  border-color: #b9dfc5 !important;
+  background: #eaf7ee !important;
+  color: #176c3f !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.rejected,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.cancelled,
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status.lost {
+  border-color: #edc6ce !important;
+  background: #fdf0f2 !important;
+  color: #9b3043 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table td:last-child button {
+  border-color: #b9dfc5 !important;
+  background: #eaf7ee !important;
+  color: #176c3f !important;
+}
+
+@media (max-width: 720px) {
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table-wrap {
+    overflow-x: hidden !important;
+    padding: .4rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table thead {
+    display: none !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody {
+    display: grid !important;
+    width: 100% !important;
+    gap: .65rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .65rem .8rem !important;
+    margin: 0 !important;
+    padding: .9rem !important;
+    border: 1px solid #d5e5da !important;
+    border-radius: .95rem !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(31, 75, 48, .055) !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody tr:hover {
+    border-color: #b9d9c2 !important;
+    background: #fbfdfb !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td {
+    display: block !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #294839 !important;
+    font-size: .84rem !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td::before {
+    display: block !important;
+    margin-bottom: .22rem !important;
+    color: #23834d !important;
+    content: attr(data-label);
+    font-size: .62rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .07em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td:first-child,
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td:nth-child(6),
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td:first-child {
+    padding-bottom: .55rem !important;
+    border-bottom: 1px solid #e4eee7 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td:last-child {
+    padding-top: .55rem !important;
+    border-top: 1px solid #e4eee7 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td[colspan]::before {
+    display: none !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table tbody td[colspan] {
+    grid-column: 1 / -1 !important;
+    text-align: center !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-status-area {
+    width: 100% !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-request-explanation {
+    font-size: .74rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-borrow-equipment-page > .page-shell.theme-light #studentBorrowRequestsSection .borrow-requests-table td:last-child button {
+    width: 100% !important;
+    min-height: 2.7rem !important;
+    justify-content: center;
+  }
+}
+
+body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-expandable {
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0 !important;
+  overflow: hidden;
+  border: 0;
+  padding: 0 !important;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+  cursor: pointer;
+}
+
+body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-expandable:focus-visible {
+  outline: 2px solid #2f9656;
+  outline-offset: 2px;
+}
+
+body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-expandable.is-expanded {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+/* Make My PC Station history readable and compact on phones. */
+@media (max-width: 640px) {
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll {
+    max-height: 65vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: .35rem !important;
+    border: 1px solid #d5e5da !important;
+    border-radius: .85rem !important;
+    background: #f6fbf7 !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-color: #83ad8f #e8f1ea;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll {
+    border-color: rgba(74, 222, 128, .2) !important;
+    background: #0b2017 !important;
+    scrollbar-color: #34855a #10291d;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: #e8f1ea;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll::-webkit-scrollbar-thumb {
+    border: 2px solid #e8f1ea;
+    border-radius: 999px;
+    background: #83ad8f;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll::-webkit-scrollbar-track {
+    background: #10291d;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-scroll::-webkit-scrollbar-thumb {
+    border-color: #10291d;
+    background: #34855a;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table,
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table {
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table thead {
+    display: none !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody {
+    display: grid !important;
+    gap: .32rem !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas:
+      "pc duration"
+      "subject subject"
+      "instructor lab"
+      "started ended" !important;
+    gap: .12rem .45rem !important;
+    min-width: 0 !important;
+    padding: .38rem .48rem !important;
+    border: 1px solid #cfe1d4 !important;
+    border-radius: .72rem !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(31, 75, 48, .06) !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody tr.has-expanded-lab {
+    grid-template-areas:
+      "pc duration"
+      "subject subject"
+      "instructor instructor"
+      "lab lab"
+      "started ended" !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td {
+    display: grid !important;
+    grid-template-columns: 4.6rem minmax(0, 1fr) !important;
+    align-items: baseline !important;
+    gap: .2rem !important;
+    min-width: 0 !important;
+    padding: .12rem .08rem !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #294839 !important;
+    font-size: .63rem !important;
+    line-height: 1.2 !important;
+    overflow: hidden !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(1) { grid-area: pc; }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(1) {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    gap: .35rem !important;
+    overflow: visible !important;
+  }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(1) .usage-history-value,
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(1) .usage-history-primary {
+    overflow: visible !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
+  }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(2) {
+    grid-area: subject;
+    grid-template-columns: 5.8rem minmax(0, 1fr) !important;
+    padding-block: .2rem !important;
+    border-top: 1px solid #e4eee7 !important;
+    border-bottom: 1px solid #e4eee7 !important;
+  }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(5),
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(6) {
+    grid-template-columns: 2.8rem minmax(0, 1fr) !important;
+  }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(3) { grid-area: instructor; }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(4) { grid-area: lab; }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(5) { grid-area: started; }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(6) { grid-area: ended; }
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td:nth-child(7) { grid-area: duration; }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-cell-label {
+    display: block !important;
+    color: #18824d !important;
+    font-size: .46rem !important;
+    font-weight: 750 !important;
+    letter-spacing: .035em !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    color: #20392c !important;
+    font-size: .63rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-primary,
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value small {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-expandable.is-expanded {
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-expandable.is-expanded .usage-history-primary {
+    max-width: 100% !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value small {
+    display: inline-block !important;
+    margin-top: 0 !important;
+    color: #64796c !important;
+    font-size: .56rem !important;
+    line-height: 1.15 !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table tbody tr {
+    border-color: rgba(74, 222, 128, .18) !important;
+    background: linear-gradient(145deg, #10291d, #0b2017) !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-table td {
+    color: #dcebe1 !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-cell-label {
+    color: #83c49b !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value {
+    color: #eff8f1 !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.pc-station-page #historyContainer .usage-history-value small {
+    color: #a2baaa !important;
+  }
+}
+
+/* Make the student report equipment form comfortable in light mode. */
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .glass-card {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1.15rem !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .07) !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light :is(
+  .report-choice-heading,
+  .report-scope-heading,
+  .issue-type-label,
+  .issue-description-label,
+  .component-label,
+  .pc-station-label
+) {
+  color: #34483a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .radio-card {
+  border: 1px solid #d5e5da !important;
+  border-radius: .9rem !important;
+  background: #f8fbf9 !important;
+  box-shadow: 0 2px 8px rgba(31, 75, 48, .035) !important;
+  color: #20392c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .radio-card:hover {
+  border-color: #b9d9c2 !important;
+  background: #f1f8f3 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .radio-card.selected {
+  border-color: #3a9a5e !important;
+  background: #eaf6ed !important;
+  box-shadow: 0 0 0 3px rgba(34, 120, 65, .1) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .radio-card input[type="radio"] {
+  accent-color: #16834b !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .radio-card :is(p.text-white, p.text-slate-300) {
+  color: #263f31 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .radio-card :is(.text-slate-400, .text-slate-500) {
+  color: #65796d !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light :is(
+  .form-input, .form-select
+) {
+  border: 1px solid #cbded1 !important;
+  border-radius: .85rem !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 1px 2px rgba(31, 75, 48, .04) !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light :is(
+  .form-input, .form-select
+)::placeholder {
+  color: #71877a !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light :is(
+  .form-input, .form-select
+):focus {
+  border-color: #4b9b65 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(34, 110, 61, .12) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light :is(
+  #equipmentInfo, #pcEntireSummary, #lookupStatus, #searchStatus, #pcStationStatus
+) {
+  border-color: #d5e5da !important;
+  background-color: #f6fbf7 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light :is(
+  #equipmentInfo, #pcEntireSummary
+) :is(.text-white, .text-slate-300) {
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .equipment-suggestion-list {
+  border: 1px solid #d5e5da !important;
+  background: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(31, 75, 48, .13) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .equipment-suggestion {
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .equipment-suggestion:hover,
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .equipment-suggestion:focus-visible {
+  background: #edf6ef !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .equipment-suggestion-id {
+  color: #16834b !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light .equipment-suggestion-name {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light #submitBtn {
+  min-height: 3.2rem;
+  border: 1px solid #14834b !important;
+  border-radius: .9rem !important;
+  background: linear-gradient(135deg, #1eaa61, #13824a) !important;
+  box-shadow: 0 6px 15px rgba(20, 131, 75, .16) !important;
+  color: #ffffff !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-report-equipment-page .main-container.theme-light #submitBtn:disabled {
+  border-color: #cbded1 !important;
+  background: #e5eee7 !important;
+  box-shadow: none !important;
+  color: #547363 !important;
+  opacity: 1 !important;
+}
+
+/* Keep My Reports readable on phones instead of shrinking a wide table. */
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-panel-heading h2 {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-filter-control {
+  border: 1px solid #cbded1 !important;
+  border-radius: .9rem !important;
+  background: #f8fbf9 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-filter-control :is(input, select) {
+  background: transparent !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-filter-control :is(input, select)::placeholder {
+  color: #71877a !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-filter-control > i {
+  color: #23834d !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState.requests-table-shell {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1rem !important;
+  background: #f6fbf7 !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table th {
+  border: 1px solid #dce8df !important;
+  background: #edf6ef !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td {
+  border-color: #e4eee7 !important;
+  background: #ffffff !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .equipment-name {
+  color: #20392c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .equipment-id {
+  color: #64796c !important;
+  opacity: 1 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .status-badge {
+  border: 1px solid #b9dfc5 !important;
+  background: #eaf7ee !important;
+  color: #176c3f !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .status-badge[class*="amber"] {
+  border-color: #efd995 !important;
+  background: #fff7df !important;
+  color: #805b08 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .status-badge[class*="red"] {
+  border-color: #edc6ce !important;
+  background: #fdf0f2 !important;
+  color: #9b3043 !important;
+}
+
+@media (max-width: 767px) {
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState.requests-table-shell {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table-scroll {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-height: 65vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-color: #83ad8f #e8f1ea;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 .65rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table thead {
+    display: none !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody {
+    display: grid !important;
+    width: 100% !important;
+    gap: .65rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .55rem .8rem !important;
+    margin: 0 !important;
+    padding: .9rem !important;
+    border: 1px solid #d5e5da !important;
+    border-radius: .95rem !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(31, 75, 48, .055) !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody td {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #294839 !important;
+    text-align: left !important;
+    font-size: .86rem !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody td[data-label]::before {
+    display: block !important;
+    margin-bottom: .2rem !important;
+    color: #23834d !important;
+    content: attr(data-label);
+    font-size: .62rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .07em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-report-id,
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-equipment,
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-description {
+    grid-column: 1 / -1 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-report-id {
+    padding-bottom: .45rem !important;
+    border-bottom: 1px solid #e4eee7 !important;
+    color: #64796c !important;
+    font-size: .76rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.equipment-cell::before {
+    margin-bottom: .3rem !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-dates,
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-status {
+    align-self: start;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .status-badge {
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-pagination {
+    justify-content: center !important;
+    border-color: #e4eee7 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-pagination button {
+    border: 1px solid #cbded1 !important;
+    background: #ffffff !important;
+    color: #365b46 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #issueReportsPanel .requests-pagination button.active {
+    border-color: #16834b !important;
+    background: #16834b !important;
+    color: #ffffff !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body.app-shell.student-portal .main-container .dashboard-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: .7rem !important;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-grid .dashboard-kpi-card {
+    min-height: 8.2rem !important;
+    padding: .85rem .9rem !important;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-card .card-text {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 6.2rem;
+    padding: 0 !important;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-card .dashboard-kpi-label {
+    max-width: calc(100% - 2.65rem) !important;
+    padding-right: 0 !important;
+    font-size: .72rem !important;
+    letter-spacing: .045em !important;
+    line-height: 1.35 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-card .dashboard-kpi-value {
+    max-width: 100% !important;
+    padding-top: .45rem !important;
+    font-size: 1.8rem !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-card .dashboard-kpi-description {
+    font-size: .72rem !important;
+    line-height: 1.35 !important;
+  }
+
+  body.app-shell.student-portal .main-container .section-header {
+    align-items: flex-start;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:last-child {
+    display: grid !important;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: .55rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:last-child .borrow-btn {
+    min-width: 0;
+    padding: .65rem .55rem !important;
+    font-size: .86rem !important;
+    text-align: center;
+  }
+
+  html.theme-light body.app-shell.student-portal .main-container .dashboard-kpi-grid .dashboard-kpi-card {
+    border: 1px solid #d5e5da !important;
+    border-radius: 1rem !important;
+    background: linear-gradient(145deg, #ffffff, #f7fbf8) !important;
+    box-shadow: 0 7px 18px rgba(31, 75, 48, .07) !important;
+    color: #173326 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal .main-container .dashboard-kpi-card .dashboard-kpi-icon {
+    top: .85rem !important;
+    right: .85rem !important;
+    width: 2.15rem !important;
+    height: 2.15rem !important;
+    min-width: 2.15rem !important;
+    border: 1px solid #cfe4d5 !important;
+    border-radius: .75rem !important;
+    background: #e9f5ec !important;
+    color: #16834a !important;
+  }
+}
+
+@media (max-width: 359px) {
+  body.app-shell.student-portal .main-container .dashboard-kpi-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.app-shell.student-portal .main-container .borrow-btn,
+  body.app-shell.student-portal .main-container .dashboard-kpi-card {
+    transition: none !important;
+  }
+}
+
+body.app-shell.student-dashboard-page #recentPcActivityTable .activity-station-cell {
+  min-width: 10rem;
+  font-weight: 750;
+}
+
+body.app-shell.student-dashboard-page #recentPcActivityTable .activity-session-status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .3rem;
+  padding: .18rem .55rem;
+  border: 1px solid rgba(110, 231, 183, .2);
+  border-radius: 999px;
+  background: rgba(110, 231, 183, .08);
+  color: #b6d7c8;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body.app-shell.student-dashboard-page #recentPcActivityTable .is-active-session .activity-session-status {
+  border-color: rgba(74, 222, 128, .35);
+  background: rgba(34, 197, 94, .12);
+  color: #86efac;
+}
+
+body.app-shell.student-dashboard-page #recentPcActivityTable .activity-duration-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .main-container .section-shell {
+  border-color: #d5e5da !important;
+  background: linear-gradient(145deg, #ffffff, #f8fbf9) !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .06) !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .main-container .section-header p {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr:hover {
+  background: #f7fbf8 !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable td {
+  border-color: #e4eee7 !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable .activity-session-status {
+  border-color: #d5e5da;
+  background: #f2f7f3;
+  color: #52685a;
+}
+
+html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable .is-active-session .activity-session-status {
+  border-color: #b7dfc2;
+  background: #eaf7ed;
+  color: #177141;
+}
+
+@media (max-width: 767px) {
+  html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-station-cell,
+  html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-duration-cell {
+    border-color: #e4eee7 !important;
+  }
+
+  html.theme-light body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-type-cell {
+    color: #173b2a !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body.app-shell.student-portal .main-container .dashboard-kpi-grid .dashboard-kpi-card {
+    min-height: 7.25rem !important;
+    padding: .75rem .8rem !important;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-card .card-text {
+    min-height: 5.7rem;
+  }
+
+  body.app-shell.student-portal .main-container .dashboard-kpi-card .dashboard-kpi-value {
+    padding-top: .25rem !important;
+    font-size: 1.6rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header {
+    gap: .65rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:first-child {
+    display: grid;
+    gap: .2rem;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:first-child p {
+    margin: 0 !important;
+    font-size: .8rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:last-child .borrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable,
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable thead {
+    display: none !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody {
+    display: grid !important;
+    gap: .65rem !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .45rem .8rem !important;
+    margin: 0 !important;
+    padding: .75rem .85rem !important;
+    border: 1px solid rgba(110, 231, 183, .18) !important;
+    border-radius: .95rem !important;
+    background: #0c2118 !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12) !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody td {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: .15rem !important;
+    min-width: 0 !important;
+    padding: .25rem 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #e1f4e8 !important;
+    font-size: .86rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody td::before {
+    display: block !important;
+    color: #6ee7b7 !important;
+    content: attr(data-label) !important;
+    font-size: .61rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .075em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-station-cell,
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-type-cell,
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-duration-cell {
+    grid-column: 1 / -1 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-station-cell {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-bottom: .55rem !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .14) !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-station-cell::before {
+    display: none !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable .activity-session-status {
+    flex-shrink: 0;
+    margin-top: 0;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-type-cell {
+    padding-top: .15rem !important;
+    color: #f0fdf4 !important;
+    font-weight: 650 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody .activity-duration-cell {
+    grid-template-columns: auto 1fr !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .1rem;
+    padding-top: .5rem !important;
+    border-top: 1px solid rgba(110, 231, 183, .14) !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody td[colspan="5"] {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    padding: .9rem !important;
+    text-align: center;
+  }
+}
+
+/* Enable the shared light theme on Student PC Logs. */
+html.theme-light body.app-shell.student-portal.student-pc-audit-page {
+  background: #edf4ef !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .main-container.theme-light {
+  background: linear-gradient(180deg, #f3f8f4, #edf4ef) !important;
+  color: #173326 !important;
+}
+
+/* Dashboard activity: compact mobile rows with a full-detail bottom sheet. */
+body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] {
+  cursor: pointer;
+}
+
+.activity-mobile-meta,
+.activity-mobile-chevron {
+  display: none;
+}
+
+.pc-activity-sheet-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  background: rgba(5, 18, 12, .48);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.pc-activity-sheet-backdrop.is-open {
+  opacity: 1;
+}
+
+.pc-activity-sheet {
+  width: min(100%, 34rem);
+  max-height: min(82vh, 38rem);
+  margin: 0 auto;
+  overflow: auto;
+  border: 1px solid rgba(110, 231, 183, .25);
+  border-bottom: 0;
+  border-radius: 1.35rem 1.35rem 0 0;
+  background: #f7fbf8;
+  color: #173326;
+  box-shadow: 0 -14px 35px rgba(5, 40, 23, .2);
+  transform: translateY(100%);
+  transition: transform 180ms ease;
+}
+
+.pc-activity-sheet-backdrop.is-open .pc-activity-sheet {
+  transform: translateY(0);
+}
+
+.pc-activity-sheet-handle {
+  width: 2.8rem;
+  height: .3rem;
+  margin: .65rem auto .2rem;
+  border-radius: 99px;
+  background: #b7cfc0;
+}
+
+.pc-activity-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1.1rem .9rem;
+  border-bottom: 1px solid #dce8df;
+}
+
+.pc-activity-sheet-header h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.pc-activity-sheet-close {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid #cbded1;
+  border-radius: 50%;
+  background: #fff;
+  color: #176c3f;
+  cursor: pointer;
+}
+
+.pc-activity-sheet-body {
+  padding: .65rem 1.1rem 1.35rem;
+}
+
+.pc-activity-detail-status {
+  display: inline-flex;
+  margin: .2rem 0 .55rem;
+  padding: .28rem .65rem;
+  border: 1px solid #b9dfc5;
+  border-radius: 99px;
+  background: #eaf7ee;
+  color: #176c3f;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.pc-activity-detail-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: .75rem;
+  padding: .62rem 0;
+  border-bottom: 1px solid #e1ece4;
+}
+
+.pc-activity-detail-row span {
+  color: #6b8172;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.pc-activity-detail-row strong {
+  color: #173326;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody {
+    gap: .15rem !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center;
+    gap: .2rem .7rem !important;
+    min-height: 4.15rem;
+    padding: .7rem .15rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .18) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index]:active {
+    background: rgba(110, 231, 183, .08) !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] td {
+    display: none !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-station-cell,
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-duration-cell {
+    display: grid !important;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-station-cell {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .1rem .45rem;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable .activity-station-name {
+    grid-column: 1;
+    color: #173326;
+    font-size: .92rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable .activity-session-status {
+    display: none !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable .activity-mobile-meta {
+    display: block;
+    grid-column: 1;
+    color: #71877a;
+    font-size: .75rem;
+    line-height: 1.25;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable .activity-mobile-chevron {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: #16834a;
+    font-size: .78rem;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-duration-cell {
+    grid-column: 2;
+    grid-row: 1;
+    color: #173326 !important;
+    font-size: .8rem !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-duration-cell::before {
+    display: none !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-duration-cell {
+    transform: none;
+  }
+
+  .pc-activity-detail-row {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+}
+
+/* Final mobile row override: keep the station/date block and duration side by side. */
+@media (max-width: 767px) {
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: .75rem !important;
+    min-height: 4.15rem !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-station-cell {
+    display: grid !important;
+    flex: 1 1 auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    padding: 0 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-station-name,
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-mobile-meta {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-mobile-meta {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-mobile-chevron {
+    grid-column: 2 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: center !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] .activity-duration-cell {
+    display: block !important;
+    flex: 0 0 auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    transform: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+html:not(.theme-light) .pc-activity-sheet {
+  border-color: rgba(110, 231, 183, .25);
+  background: #0c2118;
+  color: #e1f4e8;
+}
+
+html:not(.theme-light) .pc-activity-sheet-header {
+  border-color: rgba(110, 231, 183, .16);
+}
+
+html:not(.theme-light) .pc-activity-sheet-header h3,
+html:not(.theme-light) .pc-activity-detail-row strong {
+  color: #f0fdf4;
+}
+
+html:not(.theme-light) .pc-activity-sheet-close {
+  border-color: rgba(110, 231, 183, .25);
+  background: #173326;
+  color: #a7f3d0;
+}
+
+html:not(.theme-light) .pc-activity-detail-row {
+  border-color: rgba(110, 231, 183, .14);
+}
+
+html:not(.theme-light) .pc-activity-detail-row span {
+  color: #9ab4a4;
+}
+
+/* Final dashboard overrides: these intentionally outrank the shared mobile/theme rules. */
+body.app-shell.student-dashboard-page .main-container .dashboard-kpi-grid .dashboard-kpi-card {
+  min-height: 7rem !important;
+  padding: .85rem .9rem !important;
+}
+
+body.app-shell.student-dashboard-page .main-container .dashboard-kpi-grid .dashboard-kpi-card .card-text {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+body.app-shell.student-dashboard-page .main-container .dashboard-kpi-grid .dashboard-kpi-card .dashboard-kpi-icon,
+html.theme-light body.app-shell.student-dashboard-page .main-container .dashboard-kpi-grid .dashboard-kpi-card .dashboard-kpi-icon {
+  top: .65rem !important;
+  right: .7rem !important;
+  width: 1.45rem !important;
+  height: 1.45rem !important;
+  min-width: 1.45rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #16834a !important;
+  font-size: .95rem !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .main-container .section-shell,
+body.app-shell.student-dashboard-page .main-container .section-shell {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 767px) {
+  body.app-shell.student-dashboard-page .main-container .dashboard-kpi-grid .dashboard-kpi-card {
+    min-height: 6.6rem !important;
+    height: 6.6rem !important;
+    padding: .78rem .8rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: .6rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:last-child {
+    display: flex !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    grid-template-columns: none !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header > div:last-child .borrow-btn {
+    min-height: 2.1rem !important;
+    padding: .42rem .65rem !important;
+    white-space: nowrap !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .section-header h3 {
+    font-size: 1.2rem !important;
+  }
+}
+
+/* Student dashboard visual hierarchy cleanup. */
+body.app-shell.student-dashboard-page .dashboard-kpi-card {
+  min-height: 7rem !important;
+  padding: .9rem 1rem !important;
+}
+
+body.app-shell.student-dashboard-page .dashboard-kpi-label {
+  margin: 0 !important;
+  color: #52685a !important;
+  font-size: .82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+}
+
+body.app-shell.student-dashboard-page .dashboard-kpi-value {
+  margin-top: .65rem !important;
+  color: #173326 !important;
+  font-size: 2rem !important;
+  line-height: 1 !important;
+}
+
+body.app-shell.student-dashboard-page .dashboard-kpi-card.pc-station .dashboard-kpi-value {
+  color: #71877a !important;
+  font-size: 1.55rem !important;
+}
+
+body.app-shell.student-dashboard-page .dashboard-kpi-card .dashboard-kpi-icon {
+  top: .7rem !important;
+  right: .8rem !important;
+  width: 1.55rem !important;
+  height: 1.55rem !important;
+  min-width: 1.55rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #16834a !important;
+  font-size: 1rem !important;
+}
+
+body.app-shell.student-dashboard-page .dashboard-kpi-description {
+  display: none !important;
+}
+
+body.app-shell.student-dashboard-page .dashboard-kpi-card.issues .dashboard-kpi-description {
+  display: block !important;
+  margin-top: .55rem !important;
+  color: #64796c !important;
+  font-size: .78rem !important;
+  line-height: 1.2 !important;
+}
+
+body.app-shell.student-dashboard-page .section-shell {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+body.app-shell.student-dashboard-page .section-header {
+  margin-bottom: .65rem !important;
+  padding: 0 !important;
+}
+
+body.app-shell.student-dashboard-page .section-header h3 {
+  color: #173326 !important;
+  font-size: 1.35rem !important;
+  line-height: 1.2 !important;
+}
+
+body.app-shell.student-dashboard-page .table-shell {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.pc-activity-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .6rem;
+  color: #16834a;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pc-activity-view-all:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  body.app-shell.student-dashboard-page .main-container .dashboard-kpi-grid {
+    gap: .65rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .dashboard-kpi-card {
+    min-height: 6.55rem !important;
+    padding: .78rem .8rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .dashboard-kpi-card .card-text {
+    min-height: 0 !important;
+    padding-right: 1.4rem;
+  }
+
+  body.app-shell.student-dashboard-page .dashboard-kpi-label {
+    font-size: .78rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .dashboard-kpi-value {
+    margin-top: .8rem !important;
+    font-size: 1.85rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .dashboard-kpi-card.issues .dashboard-kpi-description {
+    margin-top: .45rem !important;
+    font-size: .72rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .section-header {
+    align-items: center !important;
+    margin-bottom: .35rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .section-header h3 {
+    font-size: 1.2rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .section-header > div:last-child .borrow-btn {
+    min-height: 2.15rem !important;
+    padding: .45rem .7rem !important;
+    font-size: .78rem !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable tbody tr[data-pc-activity-index] {
+    border-bottom: 0 !important;
+    padding: .65rem 0 !important;
+  }
+
+  body.app-shell.student-dashboard-page #recentPcActivityTable .activity-station-name {
+    font-weight: 800 !important;
+  }
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page :is(.dashboard-kpi-label, .section-header h3) {
+  color: #e8f4ed !important;
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page .dashboard-kpi-value {
+  color: #f0fdf4 !important;
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page .dashboard-kpi-card.pc-station .dashboard-kpi-value,
+html:not(.theme-light) body.app-shell.student-dashboard-page .dashboard-kpi-card.issues .dashboard-kpi-description {
+  color: #b6d7c8 !important;
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page #recentPcActivityTable .activity-station-name {
+  color: #e8f4ed !important;
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page #recentPcActivityTable .activity-mobile-meta {
+  color: #a7c2b2 !important;
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page #recentPcActivityTable .activity-duration-cell {
+  color: #d1fae5 !important;
+}
+
+html:not(.theme-light) body.app-shell.student-dashboard-page #recentPcActivityTable .activity-mobile-chevron,
+html:not(.theme-light) body.app-shell.student-dashboard-page .pc-activity-view-all {
+  color: #6ee7b7 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-page-heading.comlab-slim-page-header:not(#comlab-header-specificity):not(#comlab-header-specificity-2) {
+  border-bottom-color: #d5e5da !important;
+  background: #ffffff !important;
+  color: #173326 !important;
+  box-shadow: 0 4px 14px rgba(31, 75, 48, .07) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab {
+  border: 1px solid #b9d9c2 !important;
+  border-radius: .85rem !important;
+  background: #eaf6ed !important;
+  color: #176c3f !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab i {
+  color: #16834b !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-card {
+  border: 1px solid #d5e5da !important;
+  border-radius: 1.1rem !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .07) !important;
+  color: #173326 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-card-header {
+  border-bottom-color: #e0ebe3 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-title-icon {
+  border-color: #c5dfcd !important;
+  background: #e8f3eb !important;
+  color: #247044 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-card h2 {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page :is(.audit-subtitle, .audit-filter-date span) {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-filter :is(input, select) {
+  border: 1px solid #cbded1 !important;
+  border-radius: .75rem !important;
+  background: #ffffff !important;
+  color: #294839 !important;
+  color-scheme: light;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-filter input::placeholder {
+  color: #71877a !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-filter :is(input, select):focus-visible {
+  outline: 2px solid #5caa72 !important;
+  outline-offset: 1px;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-filter select option {
+  background: #ffffff !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table thead th {
+  border-bottom-color: #dce8df !important;
+  background: #edf6ef !important;
+  color: #365b46 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody td {
+  border-bottom-color: #e4eee7 !important;
+  background: #ffffff !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody tr:hover,
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody tr:hover td {
+  background: #f4faf5 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .action-badge.login {
+  border-color: #b9dfc5 !important;
+  background: #eaf7ee !important;
+  color: #176c3f !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .action-badge.logout {
+  border-color: #efd995 !important;
+  background: #fff7df !important;
+  color: #805b08 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-time,
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .station-name {
+  color: #20392c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page :is(.audit-time-date, .station-id) {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-results {
+  border-top-color: #e0ebe3 !important;
+  color: #587064 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-pagination button {
+  border: 1px solid #cbded1 !important;
+  background: #f8fbf9 !important;
+  color: #365b46 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-pagination button:disabled {
+  background: #edf3ef !important;
+  color: #84958a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-pagination span {
+  color: #587064 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .table-message {
+  color: #64796c !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .table-message i {
+  color: #23834d !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .main-container.theme-light .audit-overview {
+  border-color: #cfe2d4 !important;
+  background: linear-gradient(125deg, #ffffff, #edf7f0) !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .07) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .main-container.theme-light .audit-overview :is(.audit-overview-kicker, h1, .audit-overview-description) {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .main-container.theme-light .audit-overview .audit-overview-kicker {
+  color: #247044 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-overview-icon,
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-title-icon {
+  border-color: #c5dfcd !important;
+  background: #e8f3eb !important;
+  color: #247044 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-overview-note {
+  border-color: #cbded1 !important;
+  background: #f5faf6 !important;
+  color: #496556 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-overview-note i {
+  color: #247044 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs {
+  border-color: #d3e2d7 !important;
+  background: #e5eee7 !important;
+  box-shadow: 0 4px 14px rgba(31, 75, 48, .05) !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #365b46 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab i {
+  color: #247044 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab:hover {
+  background: #d7e9dc !important;
+}
+
+html body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab[aria-selected="true"],
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab[aria-selected="true"] {
+  border-color: #4ade80 !important;
+  background: linear-gradient(135deg, #075c35, #06452b) !important;
+  color: #4ade80 !important;
+  -webkit-text-fill-color: #4ade80 !important;
+  text-shadow: 0 0 10px rgba(74, 222, 128, .5) !important;
+  box-shadow: 0 0 16px rgba(74, 222, 128, .22), inset 0 1px rgba(255, 255, 255, .12) !important;
+}
+
+html body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab[aria-selected="true"] i,
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab[aria-selected="true"] i {
+  color: #4ade80 !important;
+  -webkit-text-fill-color: #4ade80 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-tabs .audit-tab:not([aria-selected="true"]):hover {
+  border-color: #b6d5bf !important;
+  background: #d7e9dc !important;
+  color: #174b30 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-card-header,
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-results {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody td {
+  border-bottom-color: #e4eee7 !important;
+  background: transparent !important;
+  color: #294839 !important;
+}
+
+html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table .action-badge:not(.login):not(.logout) {
+  border-color: #d7e3da !important;
+  background: #f0f5f1 !important;
+  color: #365b46 !important;
+}
+
+@media (max-width: 767px) {
+  html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody {
+    background: transparent !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody tr {
+    border: 1px solid #d5e5da !important;
+    border-radius: .9rem !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(31, 75, 48, .055) !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody tr:hover {
+    background: #f4faf5 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody td {
+    border-bottom: 0 !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-pc-audit-page .audit-table tbody td:last-child {
+    border-top-color: #e4eee7 !important;
+  }
+}
+
+/* Keep PC log entries compact on phones so more sessions fit on screen. */
+@media (max-width: 767px) {
+  body.app-shell.student-portal.student-pc-audit-page .audit-card-header {
+    gap: .55rem !important;
+    padding: .65rem .75rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-filter {
+    gap: .35rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-filter > input,
+  body.app-shell.student-portal.student-pc-audit-page .audit-filter > select {
+    min-height: 2.35rem !important;
+    padding-block: .35rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-filter-date input[type="date"] {
+    min-height: 2.2rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table tbody {
+    gap: .35rem !important;
+    padding: .45rem .5rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table tbody tr {
+    gap: .2rem .45rem !important;
+    padding: .4rem .5rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table tbody td {
+    padding: 0 !important;
+    font-size: .76rem !important;
+    line-height: 1.25 !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table tbody td:last-child {
+    padding-top: .25rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table .audit-time {
+    font-size: .68rem !important;
+    line-height: 1.25 !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table .audit-time-date {
+    font-size: .66rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table .station-name {
+    font-size: .72rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table .station-id {
+    margin-left: .2rem !important;
+    font-size: .62rem !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-table .action-badge {
+    gap: .3rem !important;
+    padding: .2rem .45rem !important;
+    font-size: .66rem !important;
+    line-height: 1.2 !important;
+  }
+
+  body.app-shell.student-portal.student-pc-audit-page .audit-results {
+    gap: .45rem !important;
+    padding: .55rem .75rem !important;
+    font-size: .7rem !important;
+  }
+}
+
+/* Give every student page a consistent phone gutter and a little breathing room. */
+@media (max-width: 767px) {
+  body.app-shell.student-portal .main-container > main,
+  body.app-shell.student-portal .main-container > .page-shell,
+  body.app-shell.student-portal .main-container > .page-content,
+  body.app-shell.student-portal > .page-shell,
+  body.app-shell.student-portal main.main-container {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: clamp(.65rem, 3vw, .9rem) !important;
+    padding-right: clamp(.65rem, 3vw, .9rem) !important;
+  }
+
+  body.app-shell.student-portal .main-container > main,
+  body.app-shell.student-portal .main-container > .page-shell,
+  body.app-shell.student-portal > .page-shell {
+    min-width: 0 !important;
+  }
+
+  body.app-shell.student-portal .main-container > main > *,
+  body.app-shell.student-portal .main-container > .page-shell > *,
+  body.app-shell.student-portal > .page-shell > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.app-shell.student-portal .main-container :is(input, select, textarea, button),
+  body.app-shell.student-portal > .page-shell :is(input, select, textarea, button) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.app-shell.student-portal .main-container :is(input, select, textarea),
+  body.app-shell.student-portal > .page-shell :is(input, select, textarea) {
+    min-width: 0;
+  }
+
+  body.app-shell.student-portal .main-container :is(.glass-card, .panel-card, .audit-card, .requests-panel, .no-pc-card),
+  body.app-shell.student-portal > .page-shell :is(.glass-card, .panel-card, .audit-card, .requests-panel, .no-pc-card) {
+    border-radius: 1.05rem;
+  }
+
+  body.app-shell.student-portal .main-container :is(.borrow-form-grid, .borrow-content-grid, .requests-controls, .audit-filter),
+  body.app-shell.student-portal > .page-shell :is(.borrow-form-grid, .borrow-content-grid, .requests-controls, .audit-filter) {
+    min-width: 0;
+    gap: .7rem;
+  }
+
+  body.app-shell.student-portal .main-container :is(.borrow-btn, .btn-primary, .btn-ghost, .audit-pagination button),
+  body.app-shell.student-portal > .page-shell :is(.borrow-btn, .btn-primary, .btn-ghost, .audit-pagination button) {
+    min-height: 2.65rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll {
+  max-height: 65vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: #34855a #10291d;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: #10291d;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid #10291d;
+  border-radius: 999px;
+  background: #34855a;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll {
+  scrollbar-color: #83ad8f #e8f1ea;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll::-webkit-scrollbar-track {
+  background: #e8f1ea;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll::-webkit-scrollbar-thumb {
+  border-color: #e8f1ea;
+  background: #83ad8f;
+}
+
+/* Keep report cards compact on phones. */
+@media (max-width: 767px) {
+  html body.app-shell.student-portal.student-my-requests-page #requestsState.requests-table-shell {
+    box-sizing: border-box !important;
+    max-height: none !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table-scroll {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-height: 65vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-color: #34855a #10291d;
+    scrollbar-width: thin;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table thead {
+    display: none !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    gap: .7rem !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr:not(.report-details-row) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-areas: "reportid status" "equipment equipment" "description description" "date action" !important;
+    align-items: start !important;
+    gap: .55rem .8rem !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: .8rem .9rem !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(79, 190, 139, .24) !important;
+    border-radius: .95rem !important;
+    background: rgba(8, 31, 21, .88) !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .12) !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr[hidden] {
+    display: none !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td[data-label] {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #d3e6db !important;
+    text-align: left !important;
+    font-size: .82rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td[data-label]::before {
+    display: block !important;
+    margin: 0 0 .18rem !important;
+    color: #83c9a8 !important;
+    content: attr(data-label);
+    font-size: .58rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .075em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-report-id { grid-area: reportid !important; align-self: center !important; color: #d3e6db !important; font-size: .8rem !important; }
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-status { grid-area: status !important; justify-self: end !important; text-align: right !important; }
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-status::before { text-align: right !important; }
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-equipment { grid-area: equipment !important; }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-description {
+    grid-area: description !important;
+    padding-top: .5rem !important;
+    border-top: 1px solid rgba(110, 170, 139, .16) !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .equipment-name {
+    color: #f0f7f2 !important;
+    font-size: .98rem !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .equipment-id {
+    margin-top: .08rem !important;
+    color: #a8c6b5 !important;
+    font-size: .72rem !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-category { display: block !important; color: #dcebe1 !important; font-weight: 700 !important; }
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-description { display: block !important; margin-top: .1rem !important; color: #a9c0b2 !important; font-size: .78rem !important; }
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-dates { grid-area: date !important; align-self: center !important; color: #b9d0c2 !important; font-size: .75rem !important; }
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-action { grid-area: action !important; align-self: end !important; justify-self: end !important; text-align: right !important; }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-details-button {
+    min-height: 2.25rem !important;
+    padding: .45rem .7rem !important;
+    border-radius: .7rem !important;
+    font-size: .76rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-details-row {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: -.45rem 0 0 !important;
+    padding: 0 .35rem .25rem !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-details-row[hidden] { display: none !important; }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-details-row td {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: .75rem !important;
+    border: 1px solid rgba(79, 190, 139, .2) !important;
+    border-radius: .75rem !important;
+    background: rgba(8, 31, 21, .7) !important;
+    color: #c6ddd0 !important;
+    font-size: .8rem !important;
+    line-height: 1.5 !important;
+    white-space: pre-line !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody tr:not(.report-details-row) { border-color: #d5e5da !important; background: #fff !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody td[data-label] { color: #294839 !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody td[data-label]::before { color: #23834d !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-report-id,
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table td.col-dates { color: #536c5c !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .equipment-name { color: #20392b !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .equipment-id,
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .report-description { color: #60776a !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .report-category { color: #294839 !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table .report-details-row td { border-color: #d5e5da !important; background: #f7fbf8 !important; color: #294839 !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody { grid-template-columns: minmax(0, 1fr) !important; }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody tr.report-details-row {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: -.45rem 0 0 !important;
+    padding: 0 .35rem .25rem !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .maintenance-reports-table tbody tr.report-details-row td {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: .75rem !important;
+  }
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .col-action { width: 20%; }
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .col-description { width: 25%; }
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .col-dates { width: 14%; }
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .4rem;
+  min-width: 0;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-button,
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-menu-toggle {
+  min-height: 2.45rem;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-menu-wrap {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-menu-toggle {
+  display: inline-grid;
+  width: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(110, 231, 183, .28);
+  border-radius: .7rem;
+  background: rgba(6, 78, 59, .32);
+  color: #a7f3d0;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-menu-toggle:hover,
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-menu-toggle[aria-expanded="true"] {
+  transform: translateY(-1px);
+  border-color: rgba(110, 231, 183, .58);
+  background: rgba(6, 95, 70, .62);
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-actions-menu {
+  position: fixed !important;
+  z-index: 12000 !important;
+  display: grid;
+  width: min(13rem, calc(100vw - 1rem));
+  gap: .22rem;
+  padding: .4rem;
+  border: 1px solid rgba(110, 231, 183, .24);
+  border-radius: .85rem;
+  background: #0b2117;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .38), 0 0 0 1px rgba(110, 231, 183, .05);
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-actions-menu[hidden] {
+  display: none !important;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-menu-item {
+  display: flex;
+  min-height: 2.55rem;
+  align-items: center;
+  gap: .65rem;
+  padding: .5rem .65rem;
+  border: 0;
+  border-radius: .58rem;
+  background: transparent;
+  color: #d4e8dc;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-menu-item:hover,
+body.app-shell.student-portal.student-my-requests-page .report-menu-item:focus-visible {
+  outline: none;
+  background: rgba(110, 231, 183, .1);
+  color: #f0fff6;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-menu-item > i {
+  width: 1rem;
+  color: #8ddbb5;
+  text-align: center;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-menu-item.is-danger,
+body.app-shell.student-portal.student-my-requests-page .report-menu-item.is-danger > i {
+  color: #fda4af;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-menu-item.is-danger:hover,
+body.app-shell.student-portal.student-my-requests-page .report-menu-item.is-danger:focus-visible {
+  background: rgba(244, 63, 94, .12);
+  color: #ffe4e8;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tr.report-menu-open {
+  position: relative;
+  z-index: 20;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-content {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(110, 231, 183, .16);
+  border-left: 3px solid #10b981;
+  border-radius: .8rem;
+  background: rgba(2, 20, 13, .58);
+  white-space: normal;
+}
+
+/* Compact My Reports layout: the row carries the information; details live in a bottom sheet. */
+body.app-shell.student-portal.student-my-requests-page .report-status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: -.25rem 0 .85rem;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-status-chip {
+  border: 1px solid #cfe2d5;
+  border-radius: 999px;
+  padding: .36rem .72rem;
+  background: #f8fbf9;
+  color: #456552;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-status-chip.is-active {
+  border-color: #16844b;
+  background: #e4f4e9;
+  color: #126e3e;
+}
+
+body.app-shell.student-portal.student-my-requests-page .report-summary-row { cursor: pointer; }
+body.app-shell.student-portal.student-my-requests-page .report-summary-row:focus-visible { outline: 2px solid #1b9a58; outline-offset: -2px; }
+body.app-shell.student-portal.student-my-requests-page .report-id-value { font-size: .8rem; color: #527161; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet[hidden] { display: none !important; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet { position: fixed; inset: 0; z-index: 20000; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-backdrop { position: absolute; inset: 0; background: rgba(4, 18, 10, .42); backdrop-filter: blur(3px); }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-panel {
+  position: absolute; right: 0; bottom: 0; left: 0; max-height: min(82vh, 40rem); overflow: auto;
+  padding: .7rem 1rem 1.2rem; border-radius: 1.25rem 1.25rem 0 0; border: 1px solid #cfe2d5;
+  background: #fff; color: #294839; box-shadow: 0 -16px 45px rgba(17, 68, 39, .22);
+}
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-handle { width: 2.8rem; height: .25rem; margin: 0 auto .75rem; border-radius: 99px; background: #b4cbbd; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-header h2 { margin: 0; color: #173b2a; font-size: 1.1rem; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-close { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #edf6ef; color: #173b2a; cursor: pointer; }
+body.app-shell.student-portal.student-my-requests-page .report-details-sheet-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+body.app-shell.student-portal.student-my-requests-page .report-sheet-detail { padding: .62rem .7rem; border-radius: .7rem; background: #f5faf6; }
+body.app-shell.student-portal.student-my-requests-page .report-sheet-detail dt { margin-bottom: .16rem; color: #23834d; font-size: .62rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+body.app-shell.student-portal.student-my-requests-page .report-sheet-detail dd { margin: 0; color: #294839; font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere; }
+body.report-sheet-open { overflow: hidden !important; }
+
+@media (max-width: 767px) {
+  body.app-shell.student-portal.student-my-requests-page .requests-panel { padding: 1rem; border-radius: 1.25rem; }
+  body.app-shell.student-portal.student-my-requests-page #issueReportsPanel .requests-panel-heading { margin-bottom: .75rem; }
+  body.app-shell.student-portal.student-my-requests-page #issueReportsPanel .requests-panel-heading h2 { font-size: 1.35rem; }
+  body.app-shell.student-portal.student-my-requests-page #issueReportsPanel .requests-controls { grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; }
+  body.app-shell.student-portal.student-my-requests-page #issueReportsPanel .requests-filter-control { min-height: 2.7rem; padding: 0 .7rem; }
+  body.app-shell.student-portal.student-my-requests-page #issueReportsPanel .requests-filter-select-control { width: auto; min-width: 8.5rem; justify-content: flex-start; }
+  body.app-shell.student-portal.student-my-requests-page #issueReportsPanel .requests-filter-select-control select { position: static; width: 100%; opacity: 1; cursor: pointer; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr:not(.report-details-row) { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "equipment status" "description description" "date action" !important; padding: .78rem .82rem !important; border: 0 !important; border-bottom: 1px solid #dce9df !important; border-radius: 0 !important; box-shadow: none !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-report-id { display: none !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-equipment::before,
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-description::before,
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-dates::before,
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-status::before,
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-action::before { display: none !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-equipment { grid-area: equipment !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-description { grid-area: description !important; padding-top: .25rem !important; border-top: 0 !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-dates { grid-area: date !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-status { grid-area: status !important; padding: 0 !important; align-self: start !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody td.col-action { grid-area: action !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge { min-width: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; color: #294839 !important; font-size: .78rem !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge::before { display: inline-block; width: .55rem; height: .55rem; margin: 0 .35rem 0 0; border-radius: 50%; background: #f5bd17; content: ''; vertical-align: middle; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge[class*="emerald"]::before { background: #1ca45a; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge[class*="blue"]::before { background: #3b82f6; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge[class*="red"]::before { background: #c6cbd0; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge.status-cancelled::before { background: #c6cbd0; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-description { margin-top: .08rem !important; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-row-actions { min-height: 2rem; }
+  body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-menu-toggle { width: 2rem; min-height: 2rem; border: 0; background: transparent; color: #294839; }
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-heading {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .7rem;
+  color: #a7f3d0;
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 0;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-grid > div {
+  min-width: 0;
+  padding: .6rem .7rem;
+  border: 1px solid rgba(110, 231, 183, .1);
+  border-radius: .65rem;
+  background: rgba(110, 231, 183, .035);
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-grid dt {
+  margin-bottom: .18rem;
+  color: #83c9a8;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-grid dd {
+  margin: 0;
+  color: #d3e6db;
+  font-size: .76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .report-actions-menu {
+  border-color: #d5e5da;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(31, 75, 48, .2);
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page #requestsState .report-menu-toggle {
+  border-color: #cbded1;
+  background: #f5faf6;
+  color: #237448;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .report-menu-item { color: #294839; }
+html.theme-light body.app-shell.student-portal.student-my-requests-page .report-menu-item > i { color: #258450; }
+html.theme-light body.app-shell.student-portal.student-my-requests-page .report-menu-item.is-danger,
+html.theme-light body.app-shell.student-portal.student-my-requests-page .report-menu-item.is-danger > i { color: #b4233a; }
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .report-details-content {
+  border-color: #d5e5da;
+  background: #f7fbf8;
+  color: #294839;
+}
+
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .report-details-heading { color: #237448; }
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .report-details-grid > div { border-color: #e0ece3; background: #fff; }
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .report-details-grid dt { color: #348056; }
+html.theme-light body.app-shell.student-portal.student-my-requests-page .main-container.theme-light #requestsState .report-details-grid dd { color: #294839; }
+
+@media (max-width: 767px) {
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-menu-open {
+    z-index: 40 !important;
+    overflow: visible !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .report-row-actions {
+    justify-content: flex-end;
+    gap: .32rem;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-button {
+    min-height: 2.5rem !important;
+    padding: .45rem .58rem !important;
+    font-size: .7rem !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .report-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep the student portal's mobile header controls in the dashboard order:
+   menu on the left, then notifications, theme, and profile on the right. */
+@media (max-width: 1023px) {
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity) {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: .5rem !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    > :is(.student-page-heading, .system-dashboard-heading-main) {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    order: 1 !important;
+    margin: 0 !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    > :is(.system-dashboard-heading-actions, .student-dashboard-profile-column, .header-actions, .header-right, .header-icons,
+      .pc-station-header-actions, .borrow-header-actions, .attendance-header-actions, .report-issue-header-actions,
+      .my-requests-header-actions, .student-profile-header-actions) {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    order: 2 !important;
+    gap: .45rem !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    > :is(.system-dashboard-heading-actions, .student-dashboard-profile-column, .header-actions, .header-right, .header-icons,
+      .pc-station-header-actions, .borrow-header-actions, .attendance-header-actions, .report-issue-header-actions,
+      .my-requests-header-actions, .student-profile-header-actions) > [data-comlab-notification-button] {
+    order: 1 !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-dashboard-heading-actions, .student-dashboard-profile-column, .header-actions, .header-right, .header-icons,
+      .pc-station-header-actions, .borrow-header-actions, .attendance-header-actions, .report-issue-header-actions,
+      .my-requests-header-actions, .student-profile-header-actions)
+    > :is(.student-dashboard-theme-anchor, .profile-theme-controls, [data-theme-toggle-anchor]) {
+    order: 2 !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-dashboard-heading-actions, .student-dashboard-profile-column, .header-actions, .header-right, .header-icons,
+      .pc-station-header-actions, .borrow-header-actions, .attendance-header-actions, .report-issue-header-actions,
+      .my-requests-header-actions, .student-profile-header-actions)
+    > :is(.system-profile-badge, .student-page-user, .user-profile, .faculty-profile-link, .technician-profile-identity) {
+    order: 3 !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    > :is(#mobileMenuToggle, .menu-toggle, .student-page-menu) {
+    order: 0 !important;
+    flex: 0 0 2.25rem !important;
+  }
+}
+
+/* Keep the compact student header inside narrow phone viewports. */
+@media (max-width: 480px) {
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity) {
+    gap: .25rem !important;
+    padding-inline: max(.45rem, env(safe-area-inset-left, 0px)) max(.45rem, env(safe-area-inset-right, 0px)) !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-dashboard-heading-actions, .student-dashboard-profile-column, .header-actions, .header-right, .header-icons,
+      .pc-station-header-actions, .borrow-header-actions, .attendance-header-actions, .report-issue-header-actions,
+      .my-requests-header-actions, .student-profile-header-actions) {
+    flex: 0 1 auto !important;
+    gap: .25rem !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.profile-theme-toggle, .comlab-notification-button, [data-comlab-notification-button]) {
+    width: 2rem !important;
+    min-width: 2rem !important;
+    height: 2rem !important;
+    min-height: 2rem !important;
+    flex: 0 0 2rem !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-profile-badge, .student-page-user, .user-profile, .faculty-profile-link) {
+    max-width: 5.8rem !important;
+    flex: 0 1 auto !important;
+    gap: .25rem !important;
+    padding-inline: .2rem .35rem !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-profile-badge-copy, .student-page-user-copy, .user-info) {
+    min-width: 0 !important;
+    max-width: 3.3rem !important;
+    overflow: hidden !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-profile-badge-role, .student-page-user-role, .user-role) {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    font-size: .44rem !important;
+    letter-spacing: .04em !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-profile-badge-copy, .student-page-user-copy, .user-info) {
+    display: none !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.system-profile-badge, .student-page-user, .user-profile, .faculty-profile-link) {
+    width: 2rem !important;
+    min-width: 2rem !important;
+    max-width: 2rem !important;
+    justify-content: center !important;
+    padding: .1rem !important;
+  }
+}
+
+/* Use a name-derived avatar as the student profile shortcut on mobile. */
+@media (max-width: 1023px) {
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user) {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: 2.35rem !important;
+    min-width: 2.35rem !important;
+    max-width: 2.35rem !important;
+    height: 2.35rem !important;
+    min-height: 2.35rem !important;
+    flex: 0 0 2.35rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #a7f3d0 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user):focus-visible {
+    outline: 2px solid #34d399 !important;
+    outline-offset: 3px !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user)
+    :is(.system-profile-badge-avatar, .student-page-user-initials, .user-avatar) {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    height: 100% !important;
+    flex: 0 0 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #06402b !important;
+    color: #a7f3d0 !important;
+    font-size: .82rem !important;
+    font-weight: 850 !important;
+    letter-spacing: .04em !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user)
+    :is(.system-profile-badge-copy, .student-page-user-copy, .student-page-user-role, .user-info, .user-role) {
+    display: none !important;
+  }
+
+}
+
+/* Override the legacy mobile rules that use two ID-based :not() selectors.
+   Only the initials circle should remain visible in a student header. */
+@media (max-width: 1023px) {
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity):not(#comlab-header-specificity-2)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user) {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: 2.35rem !important;
+    min-width: 2.35rem !important;
+    max-width: 2.35rem !important;
+    height: 2.35rem !important;
+    min-height: 2.35rem !important;
+    max-height: 2.35rem !important;
+    flex: 0 0 2.35rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-color: transparent !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    filter: none !important;
+    clip-path: circle(50%);
+    text-decoration: none !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity):not(#comlab-header-specificity-2)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user):focus-visible {
+    outline: 2px solid #34d399 !important;
+    outline-offset: 3px !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity):not(#comlab-header-specificity-2)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user)
+    :is(.system-profile-badge-avatar, .student-page-user-initials, .user-avatar) {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    flex: 0 0 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #06402b !important;
+    box-shadow: none !important;
+    color: #a7f3d0 !important;
+  }
+
+  html body.app-shell.student-portal .comlab-slim-page-header:not(#comlab-header-specificity):not(#comlab-header-specificity-2)
+    :is(.student-profile-avatar-link, .system-profile-badge, .student-page-user)
+    :is(.system-profile-badge-copy, .student-page-user-copy, .student-page-user-role, .user-info, .user-role) {
+    display: none !important;
+  }
+}
+
+/* Pure white, flat light theme for every student portal page. */
+html.theme-light {
+  color-scheme: light;
+  background: #fff !important;
+}
+
+html.theme-light body.app-shell.student-portal {
+  --student-surface: #fff;
+  --student-surface-soft: #fff;
+  --student-border: #dce5df;
+  --student-ink: #172b21;
+  --student-muted: #53665b;
+  background: #fff !important;
+  background-image: none !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal::before,
+html.theme-light body.app-shell.student-portal::after {
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3) *,
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3) *::before,
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3) *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(
+    .main-container,
+    .main-container > .page-shell,
+    main.page-shell,
+    .page-shell,
+    .system-dashboard-heading,
+    .comlab-slim-page-header,
+    .student-page-header,
+    .student-page-heading,
+    .section-shell,
+    .glass-card,
+    .panel-card,
+    .summary-card,
+    .summary-grid,
+    .dashboard-kpi-card,
+    .dashboard-card,
+    .activity-card,
+    .request-card,
+    .report-card,
+    .audit-card,
+    .pc-station-card,
+    .history-card,
+    .equipment-card,
+    .pc-session-empty,
+    .pc-session-feedback,
+    .borrow-request-filters,
+    .borrow-request-list,
+    .report-method-options,
+    .equipment-suggestions,
+    .equipment-suggestion-list,
+    .profile-details-panel,
+    .detail-list,
+    .profile-edit-form,
+    .card,
+    .profile-card,
+    .profile-shell,
+    .profile-photo-panel,
+    .profile-save-panel,
+    .form-section,
+    .detail-item,
+    .table-shell,
+    .table-container,
+    .table-responsive,
+    .usage-history-scroll,
+    .usage-history-table tbody tr,
+    .borrow-content-grid > .panel-card,
+    .borrow-tab-switcher,
+    .borrow-equipment-section-title,
+    .borrow-form-section,
+    .borrow-modal,
+    .borrow-modal-header,
+    .borrow-modal-body,
+    .borrow-modal-backdrop,
+    .borrow-inventory-card,
+    .borrow-equipment-option,
+    .borrow-qr-result,
+    .borrow-requests-table-wrap,
+    .borrow-request-empty,
+    .borrow-request-results,
+    .borrow-request-status-area,
+    .comlab-notice-panel,
+    .comlab-notice-row,
+    .comlab-notice-heading,
+    .comlab-notice-section,
+    .comlab-notice-empty,
+    .pc-session-card,
+    .session-card,
+    .radio-card,
+    .option-card,
+    .filter-control,
+    .modal,
+    .modal-dialog,
+    .modal-content,
+    .modal-header,
+    .modal-body,
+    .modal-footer,
+    .notification-panel,
+    .dropdown-menu,
+    [class*="-card"]:not(button):not(a):not([class*="icon"])
+  ) {
+  background-color: #fff !important;
+  background-image: none !important;
+  border-color: var(--student-border) !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.main-container, .page-shell) [class*="bg-"]:not(button):not(a):not([role="button"]):not(.btn-primary):not(.borrow-btn):not(.button-primary):not(.primary-button):not(.system-profile-badge-avatar):not(.student-page-user-initials):not(.user-avatar) {
+  background-color: #fff !important;
+  background-image: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.main-container, .page-shell) [style*="background"]:not(button):not(a):not([role="button"]):not(.btn-primary):not(.borrow-btn):not(.button-primary):not(.primary-button):not(.system-profile-badge-avatar):not(.student-page-user-initials):not(.user-avatar) {
+  background: #fff !important;
+  background-image: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(
+    .text-white,
+    .text-slate-50,
+    .text-slate-100,
+    .text-gray-50,
+    .text-gray-100,
+    .text-emerald-50,
+    .text-emerald-100,
+    .text-green-50,
+    .text-green-100,
+    .text-gray-400,
+    .text-gray-500,
+    .text-slate-400,
+    .text-slate-500,
+    [class*="text-emerald-100"],
+    [class*="text-green-100"]
+  ) {
+  color: #25372c !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-green-300, .text-green-400, .text-green-500) {
+  color: #147a43 !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.text-amber-100, [class*="text-amber-100"]) {
+  color: #805500 !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.text-rose-100, [class*="text-rose-100"], .text-red-100, [class*="text-red-100"]) {
+  color: #9b2634 !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  :is(
+    #shared-sidebar,
+    #sidebar,
+    .sidebar,
+    .sidebar-container,
+    .sidebar-panel,
+    .sidebar-content,
+    .sidebar-header,
+    .sidebar-footer,
+    .sidebar-nav,
+    .sidebar-menu,
+    .mobile-sidebar,
+    .system-sidebar,
+    .side-nav
+  ) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+  color: #1e293b !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .nav-item {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #1e293b !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .nav-item > i {
+  border-color: transparent !important;
+  background-color: #f0fdf4 !important;
+  color: #16a34a !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .nav-item:hover {
+  border-color: #e2e8f0 !important;
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .nav-item.active,
+html.theme-light body.app-shell.student-portal
+  #sidebar .nav-item[aria-current="page"] {
+  border-color: #bbf7d0 !important;
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .sidebar-logo-text {
+  color: #1e293b !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .sidebar-tagline {
+  color: #64748b !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .sidebar-close-btn {
+  border-color: #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.student-portal
+  #sidebar .sidebar-close-btn:hover,
+html.theme-light body.app-shell.student-portal
+  #sidebar .sidebar-close-btn:focus-visible {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.sidebar-overlay, .modal-backdrop, .dialog-backdrop) {
+  background: rgba(255, 255, 255, .84) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(input, select, textarea, .form-control, .filter-control input, .filter-control select) {
+  background-color: #fff !important;
+  background-image: none !important;
+  border-color: var(--student-border) !important;
+  box-shadow: none !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(input, select, textarea)::placeholder {
+  color: #687a6f !important;
+  opacity: 1;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3) option {
+  background: #fff !important;
+  color: #172b21 !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.comlab-notification-button, [data-comlab-notification-button], .profile-theme-toggle, #mobileMenuToggle, .student-page-menu) {
+  background: #fff !important;
+  border-color: var(--student-border) !important;
+  box-shadow: none !important;
+  color: #17613b !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.system-profile-badge, .student-page-user, .user-profile) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.system-profile-badge-copy, .student-page-user-copy, .system-profile-badge-name, .student-page-user-name, .user-name) {
+  background: transparent !important;
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.system-profile-badge-role, .student-page-user-role, .user-role) {
+  background: transparent !important;
+  color: #147a43 !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.system-profile-badge-avatar, .student-page-user-initials, .user-avatar) {
+  background: #06402b !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #a7f3d0 !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.borrow-btn:not(.secondary), button[type="submit"], .btn-primary, .button-primary, .primary-button, .submit-btn) {
+  background-color: #16834a !important;
+  background-image: none !important;
+  border-color: #16834a !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.borrow-btn:not(.secondary), button[type="submit"], .btn-primary, .button-primary, .primary-button, .submit-btn) * {
+  color: #fff !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.borrow-btn.secondary, .btn-secondary, .button-secondary, .secondary-button) {
+  background: #fff !important;
+  border-color: #b9d4c2 !important;
+  box-shadow: none !important;
+  color: #17613b !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.borrow-tab-button, .tab-button, .tab-btn, .profile-nav-tab) {
+  background: #fff !important;
+  background-image: none !important;
+  border-color: var(--student-border) !important;
+  box-shadow: none !important;
+  color: #17613b !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.borrow-tab-button[aria-selected="true"], .tab-button.active, .tab-btn.active, .profile-nav-tab.active) {
+  background: #fff !important;
+  border-color: #16834a !important;
+  color: #12663a !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3) :focus-visible {
+  outline: 2px solid #16834a !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(table, thead, tbody, tr, th, td, .modern-table tbody tr, .usage-history-table tbody tr) {
+  background-color: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(table th, table td) {
+  border-color: #e2e9e4 !important;
+  color: var(--student-ink) !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.modern-table tbody tr:hover, .usage-history-table tbody tr:hover, .borrow-equipment-option:hover, .radio-card:hover) {
+  background-color: #fff !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  :is(.status-badge, .status-pill, .status-chip, .borrow-status, .borrow-request-status, .report-status, .request-status) {
+  background-color: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep the floating scan and help actions visible in the flat light theme. */
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  #qr-scan-float-btn {
+  border-color: #128348 !important;
+  background-color: #159653 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  #qr-scan-float-btn i {
+  color: #fff !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  #comlab-help-float-btn {
+  border-color: #b7d9c2 !important;
+  background-color: #e6f3e9 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #12663f !important;
+}
+
+html.theme-light body.app-shell.student-portal:not(#student-light-theme-override):not(#student-light-theme-override-2):not(#student-light-theme-override-3)
+  #comlab-help-float-btn i {
+  color: #12663f !important;
+}
+
+/* My Requests: keep borrow and issue tables compact on touch/mobile screens. */
+@media (max-width: 1200px), (pointer: coarse) {
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table thead,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table thead {
+    display: none !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody {
+    display: grid !important;
+    gap: 0 !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] {
+    display: flex !important;
+    align-items: center !important;
+    gap: .65rem !important;
+    min-height: 4.2rem !important;
+    padding: .65rem 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #dce8df !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td {
+    display: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td:first-child,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td:nth-child(3),
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td:nth-child(5) {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td:first-child {
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td:nth-child(3) {
+    flex: 0 0 auto !important;
+    color: #71877a !important;
+    font-size: .75rem !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td:nth-child(5) {
+    flex: 0 0 auto !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table tbody tr[data-borrow-row] td::before,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td::before {
+    display: none !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table .equipment-name,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .equipment-name {
+    overflow: hidden !important;
+    color: #173326 !important;
+    font-size: .92rem !important;
+    font-weight: 800 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table .equipment-id,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .equipment-id {
+    color: #71877a !important;
+    font-size: .72rem !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table .status-cell > div {
+    display: none !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .borrow-requests-table .status-cell .status-badge,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-cell .status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: .25rem .45rem !important;
+    white-space: nowrap !important;
+    font-size: .72rem !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: .6rem !important;
+    min-height: 4.2rem !important;
+    padding: .65rem 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #dce8df !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td {
+    display: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-equipment,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-dates,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-status,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-action {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-equipment {
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-dates {
+    flex: 0 0 auto !important;
+    color: #71877a !important;
+    font-size: .72rem !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-status,
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table tbody tr.report-summary-row td.col-action {
+    flex: 0 0 auto !important;
+  }
+
+  html body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .report-row-actions {
+    margin: 0 !important;
+  }
+}
+
+body.app-shell.student-dashboard-page .main-container .recent-activity-section {
+  padding: 1.1rem !important;
+  border: 1px solid rgba(110, 231, 183, .2) !important;
+  border-radius: 1.1rem !important;
+  background: linear-gradient(145deg, #0d2419, #091b13) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .16) !important;
+}
+
+body.app-shell.student-dashboard-page .main-container .recent-activity-section .section-header {
+  align-items: center !important;
+  margin: 0 0 .8rem !important;
+}
+
+body.app-shell.student-dashboard-page .main-container .recent-activity-section .section-header h3 {
+  margin: 0 !important;
+  color: #e8f7ed !important;
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.015em;
+}
+
+body.app-shell.student-dashboard-page .main-container .recent-activity-section .table-shell {
+  overflow: hidden !important;
+  border: 1px solid rgba(110, 231, 183, .16) !important;
+  border-radius: .9rem !important;
+  background: rgba(5, 18, 12, .28) !important;
+}
+
+@media (min-width: 768px) {
+  body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable thead th {
+    padding: .8rem 1rem !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .18) !important;
+    background: rgba(110, 231, 183, .06) !important;
+    color: #91b9a2 !important;
+    font-size: .67rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .075em !important;
+    text-transform: uppercase;
+  }
+
+  body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable tbody td {
+    padding: .85rem 1rem !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .1) !important;
+    background: transparent !important;
+    color: #d7e9dd !important;
+  }
+
+  body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable tbody tr:last-child td {
+    border-bottom: 0 !important;
+  }
+
+  body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable tbody tr:hover {
+    background: rgba(110, 231, 183, .045) !important;
+  }
+}
+
+body.app-shell.student-dashboard-page .recent-activity-section .pc-activity-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .8rem;
+  color: #80dba8 !important;
+  font-size: .82rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color .18s ease, gap .18s ease;
+}
+
+body.app-shell.student-dashboard-page .recent-activity-section .pc-activity-view-all:hover {
+  gap: .6rem;
+  color: #a7f3c4 !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .main-container .recent-activity-section {
+  border-color: #d5e5da !important;
+  background: linear-gradient(145deg, #ffffff, #f8fbf9) !important;
+  box-shadow: 0 8px 24px rgba(31, 75, 48, .06) !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .main-container .recent-activity-section .section-header h3 {
+  color: #173b2a !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .main-container .recent-activity-section .table-shell {
+  border-color: #e1ebe4 !important;
+  background: #fff !important;
+}
+
+@media (min-width: 768px) {
+  html.theme-light body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable thead th {
+    border-bottom-color: #e1ebe4 !important;
+    background: #f3f8f4 !important;
+    color: #60786a !important;
+  }
+
+  html.theme-light body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable tbody td {
+    border-bottom-color: #e8f0ea !important;
+    color: #294839 !important;
+  }
+
+  html.theme-light body.app-shell.student-dashboard-page .recent-activity-section #recentPcActivityTable tbody tr:hover {
+    background: #f7fbf8 !important;
+  }
+}
+
+html.theme-light body.app-shell.student-dashboard-page .recent-activity-section .pc-activity-view-all {
+  color: #167846 !important;
+}
+
+html.theme-light body.app-shell.student-dashboard-page .recent-activity-section .pc-activity-view-all:hover {
+  color: #0d5f36 !important;
+}
+
+@media (max-width: 767px) {
+  body.app-shell.student-dashboard-page .main-container .recent-activity-section {
+    padding: .85rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable tbody tr[data-pc-activity-index] {
+    padding-right: .75rem !important;
+    padding-left: .75rem !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable .activity-station-name {
+    color: #f0fdf4 !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable .activity-mobile-meta {
+    color: #b6d7c8 !important;
+  }
+
+  body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable .activity-duration-cell {
+    color: #dcfce7 !important;
+  }
+
+  html.theme-light body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable .activity-station-name {
+    color: #173326 !important;
+  }
+
+  html.theme-light body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable .activity-mobile-meta {
+    color: #60786a !important;
+  }
+
+  html.theme-light body.app-shell.student-dashboard-page .main-container .recent-activity-section #recentPcActivityTable .activity-duration-cell {
+    color: #176c3f !important;
+  }
+}
+
+@media (max-width: 1200px), (pointer: coarse) {
+  html:not(.theme-light) body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .equipment-name {
+    color: #f0f7f2 !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .equipment-id,
+  html:not(.theme-light) body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table td.col-dates {
+    color: #b9d0c2 !important;
+  }
+
+  html:not(.theme-light) body.app-shell.student-portal.student-my-requests-page #requestsState .maintenance-reports-table .status-badge {
+    color: #dcebe1 !important;
+  }
+}

@@ -1,0 +1,1892 @@
+/* Admin borrow register: compact page chrome, clear hierarchy, and a focused table viewport. */
+html body.admin-borrow-equipment-page {
+  min-height: 100vh;
+  overflow-x: clip !important;
+}
+
+html body.admin-borrow-equipment-page .main-container {
+  box-sizing: border-box;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 100vh !important;
+  margin-left: var(--sidebar-width, 280px) !important;
+  padding: 0 clamp(.65rem, 1.1vw, 1rem) 1rem !important;
+  gap: 0 !important;
+  overflow-x: clip !important;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header {
+  box-sizing: border-box !important;
+  position: fixed !important;
+  inset: 0 0 auto var(--sidebar-width, 280px) !important;
+  z-index: 1050 !important;
+  display: flex !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 2.75rem !important;
+  height: 2.75rem !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: .7rem !important;
+  margin: 0 !important;
+  padding: .22rem .85rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(74, 222, 128, .24) !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #0e2419, #091a12) !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .18) !important;
+  backdrop-filter: blur(12px);
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-main {
+  display: flex !important;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center !important;
+  gap: .55rem !important;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header h1 {
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+  color: #e8f5ed !important;
+  font-size: .98rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em;
+  line-height: 1.2 !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-actions {
+  display: flex !important;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center !important;
+  justify-content: flex-end;
+  gap: .35rem !important;
+  margin: 0 0 0 auto !important;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .system-profile-badge {
+  min-width: 0;
+  min-height: 2rem !important;
+  gap: .38rem !important;
+  margin: 0 !important;
+  padding: .12rem .48rem .12rem .24rem !important;
+  border: 1px solid rgba(74, 222, 128, .28) !important;
+  border-radius: .58rem !important;
+  background: #082b1d !important;
+  box-shadow: none !important;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .system-profile-badge-avatar {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  flex: 0 0 1.5rem !important;
+  border-radius: .4rem !important;
+  font-size: .62rem !important;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .system-profile-badge-name {
+  max-width: min(11rem, 23vw);
+  font-size: .68rem !important;
+  line-height: 1.05;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .system-profile-badge-role {
+  font-size: .47rem !important;
+  line-height: 1.05;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header .comlab-notification-button,
+html body.admin-borrow-equipment-page .borrow-page-header .profile-theme-toggle {
+  box-sizing: border-box !important;
+  display: inline-grid !important;
+  width: 2rem !important;
+  min-width: 2rem !important;
+  height: 2rem !important;
+  min-height: 2rem !important;
+  flex: 0 0 2rem !important;
+  place-items: center;
+  padding: 0 !important;
+  border: 1px solid rgba(74, 222, 128, .28) !important;
+  border-radius: .58rem !important;
+  background: #0d3523 !important;
+  color: #c6f6d5 !important;
+  text-decoration: none;
+}
+
+html body.admin-borrow-equipment-page .borrow-page-header-spacer {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0 0 .55rem;
+  pointer-events: none;
+}
+
+html body.admin-borrow-equipment-page .page-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 3.35rem);
+  border-radius: 1rem;
+  overflow: visible;
+  box-shadow: 0 12px 32px rgba(4, 24, 15, .13);
+}
+
+html body.admin-borrow-equipment-page .page-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: .85rem;
+}
+
+html body.admin-borrow-equipment-page .summary-grid {
+  gap: .65rem !important;
+  margin: 0 0 .72rem !important;
+}
+
+html body.admin-borrow-equipment-page #mainContainer .summary-grid {
+  gap: .65rem !important;
+  margin-bottom: .72rem !important;
+}
+
+html body.admin-borrow-equipment-page .summary-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 5.7rem !important;
+  padding: .72rem .82rem !important;
+  border-radius: .85rem !important;
+  text-align: left;
+}
+
+html body.admin-borrow-equipment-page .summary-card .label {
+  max-width: calc(100% - 2.3rem);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page .summary-card .value {
+  margin-top: .28rem;
+  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
+  line-height: 1.05;
+}
+
+html body.admin-borrow-equipment-page .summary-card .summary-icon {
+  top: .62rem;
+  right: .62rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: .55rem;
+  font-size: 1rem;
+}
+
+html body.admin-borrow-equipment-page .search-row {
+  grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(130px, 1fr));
+  align-items: end;
+  gap: .58rem;
+  margin: 0 0 .65rem;
+  padding: .35rem 0 0;
+}
+
+html body.admin-borrow-equipment-page .system-filter-row .field {
+  min-width: 0;
+  gap: .32rem;
+}
+
+html body.admin-borrow-equipment-page .system-filter-row .field label {
+  color: #a8c9b5;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+}
+
+html body.admin-borrow-equipment-page .system-filter-row input,
+html body.admin-borrow-equipment-page .system-filter-row select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.55rem;
+  height: 2.55rem;
+  padding: .48rem .65rem;
+  border-radius: .62rem;
+  font-size: .78rem;
+}
+
+html body.admin-borrow-equipment-page .tab-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+  margin: 0 0 .55rem;
+}
+
+html body.admin-borrow-equipment-page .tab-switcher .action-btn {
+  min-height: 2.15rem;
+  padding: .42rem .75rem;
+  border-radius: .65rem;
+  font-size: .74rem;
+}
+
+html body.admin-borrow-equipment-page .tab-switcher .action-btn[aria-selected="true"] {
+  border-color: #16834a !important;
+  background: linear-gradient(135deg, #16834a, #20a75b) !important;
+  color: #fff !important;
+}
+
+html body.admin-borrow-equipment-page .tab-switcher .action-btn[aria-selected="false"] {
+  background: transparent;
+  color: #bfd8c8;
+}
+
+html body.admin-borrow-equipment-page .table-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(58vh, 38rem) !important;
+  min-height: 10rem;
+  flex: 1 1 auto;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-accent) var(--app-table-bg);
+  border-radius: .72rem;
+  scroll-margin-top: 3.3rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+html body.admin-borrow-equipment-page .table-wrap::-webkit-scrollbar {
+  display: block !important;
+  width: .62rem;
+  height: .62rem;
+  background: var(--app-table-bg);
+}
+
+html body.admin-borrow-equipment-page .table-wrap::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--app-table-bg);
+}
+
+html body.admin-borrow-equipment-page .table-wrap::-webkit-scrollbar-thumb {
+  border: 1px solid var(--app-table-bg);
+  border-radius: 999px;
+  background: var(--app-accent);
+}
+
+html body.admin-borrow-equipment-page .table-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--app-accent-hover);
+}
+
+html body.admin-borrow-equipment-page .table-wrap thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  padding: .58rem .62rem !important;
+  background: var(--app-table-header-bg) !important;
+  color: var(--app-text) !important;
+  font-size: .66rem !important;
+  letter-spacing: .055em !important;
+}
+
+html body.admin-borrow-equipment-page .table-wrap > table {
+  width: 100%;
+  min-width: 1000px;
+  table-layout: fixed;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] > table { min-width: 850px !important; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] > table th:nth-child(1) { width: 19%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] > table th:nth-child(2) { width: 30%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] > table th:nth-child(3) { width: 18%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] > table th:nth-child(4) { width: 13%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] > table th:nth-child(5) { width: 20%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] thead th {
+  padding: .76rem .68rem !important;
+  border-right: 1px solid rgba(110, 231, 183, .1) !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+  color: #c9efda !important;
+  font-size: .64rem !important;
+  letter-spacing: .065em !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] thead th:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] thead th:nth-child(n+3) {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td {
+  padding: .78rem .72rem !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .12) !important;
+  line-height: 1.45 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr:hover {
+  box-shadow: inset 3px 0 #34d399;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:first-child,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:nth-child(2) {
+  font-weight: 650;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:nth-child(2) strong {
+  display: block;
+  color: var(--app-text);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:nth-child(2) .text-xs {
+  display: block;
+  margin-top: .2rem;
+  color: var(--app-text-secondary) !important;
+  font-size: .68rem !important;
+  letter-spacing: .025em;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:nth-child(3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:nth-child(4),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:last-child {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:nth-child(4) .status-badge {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 5rem;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:last-child .action-btn {
+  margin: .12rem .16rem !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel .workflow-empty-cell {
+  padding: .55rem !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel .workflow-empty-state {
+  box-sizing: border-box;
+  min-height: 9.5rem;
+  padding: 1.4rem;
+  border: 1px dashed rgba(110, 231, 183, .2);
+  border-radius: .85rem;
+  background: rgba(5, 28, 19, .45);
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] thead th {
+  border-right-color: rgba(110, 231, 183, .13) !important;
+  background: linear-gradient(180deg, #102d20, #0b241b) !important;
+  color: #d1fae5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr {
+  background: #0b2d22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr:nth-child(even) {
+  background: #0d3325 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr:hover {
+  background: #12432e !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td {
+  border-right: 1px solid rgba(110, 231, 183, .06) !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] .workflow-empty-cell {
+  background: transparent !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td.workflow-empty-cell {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] .workflow-empty-state {
+  border-color: rgba(110, 231, 183, .2);
+  background: rgba(5, 28, 19, .45);
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] thead th {
+  border-right-color: #e1e9e3 !important;
+  background: linear-gradient(180deg, #f8fbf9, #edf5ef) !important;
+  color: #334b3c !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr:nth-child(even) {
+  background: #f7faf8 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody tr:hover {
+  background: #e8f5ed !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td {
+  border-right: 1px solid #eef2ef !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] .workflow-empty-cell {
+  background: transparent !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] tbody td.workflow-empty-cell {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="pending"] .workflow-empty-state {
+  border-color: #d8e6dc;
+  background: #f7faf8;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table { min-width: 1060px !important; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(1) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(2) { width: 21%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(3) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(4) { width: 16%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(5) { width: 12%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(6) { width: 10%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] > table th:nth-child(7) { width: 13%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] thead th {
+  padding: .76rem .68rem !important;
+  border-right: 1px solid rgba(110, 231, 183, .1) !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+  background-image: linear-gradient(180deg, rgba(20, 59, 42, .98), rgba(11, 40, 27, .98)) !important;
+  color: #c9efda !important;
+  font-size: .64rem !important;
+  letter-spacing: .065em !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] thead th:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] thead th:nth-child(n+3) {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td {
+  padding: .82rem .72rem !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .12) !important;
+  line-height: 1.45 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr:hover {
+  box-shadow: inset 3px 0 #34d399;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(1),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(2) {
+  font-weight: 650;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(n+3):nth-child(-n+6) {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(2) strong {
+  display: block;
+  color: var(--app-text);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(2) .text-xs {
+  display: block;
+  margin-top: .2rem;
+  color: var(--app-text-secondary) !important;
+  font-size: .68rem !important;
+  letter-spacing: .025em;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(6) .status-badge {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 5.2rem;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:last-child {
+  text-align: center;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] thead th {
+  border-right-color: rgba(110, 231, 183, .13) !important;
+  background: linear-gradient(180deg, #102d20, #0b241b) !important;
+  color: #d1fae5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr {
+  background: #0b2d22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr:nth-child(even) {
+  background: #0d3325 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr:hover {
+  background: #12432e !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody td {
+  border-right: 1px solid rgba(110, 231, 183, .06) !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] thead th {
+  border-right-color: #e1e9e3 !important;
+  background: linear-gradient(180deg, #f8fbf9, #edf5ef) !important;
+  color: #334b3c !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr:nth-child(even) {
+  background: #f7faf8 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody tr:hover {
+  background: #e8f5ed !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody td {
+  border-right: 1px solid #eef2ef !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table { min-width: 1050px !important; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table th:nth-child(1) { width: 16%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table th:nth-child(2) { width: 18%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table th:nth-child(3) { width: 24%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table th:nth-child(4) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table th:nth-child(5) { width: 18%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] > table th:nth-child(6) { width: 10%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] thead th {
+  padding: .76rem .68rem !important;
+  border-right: 1px solid rgba(110, 231, 183, .1) !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+  color: #c9efda !important;
+  font-size: .64rem !important;
+  letter-spacing: .065em !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] thead th:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] thead th:nth-child(n+4) {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td {
+  padding: .78rem .72rem !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .12) !important;
+  line-height: 1.45 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr:hover {
+  box-shadow: inset 3px 0 #34d399;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:nth-child(1),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:nth-child(2) {
+  font-weight: 650;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:nth-child(3) strong {
+  display: block;
+  color: var(--app-text);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:nth-child(3) .text-xs {
+  display: block;
+  margin-top: .2rem;
+  color: var(--app-text-secondary) !important;
+  font-size: .68rem !important;
+  letter-spacing: .025em;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:nth-child(4),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:last-child {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page .borrow-transfer-reason {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: .42rem;
+  padding: .38rem .55rem;
+  border: 1px solid rgba(110, 231, 183, .14);
+  border-radius: .58rem;
+  background: rgba(110, 231, 183, .06);
+  color: var(--app-text);
+  font-size: .74rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html body.admin-borrow-equipment-page .borrow-transfer-reason i {
+  flex: 0 0 auto;
+  margin-top: .08rem;
+  color: #6ee7a8;
+}
+
+html body.admin-borrow-equipment-page #detailTransferRemarksCard {
+  grid-column: 1 / -1;
+}
+
+html body.admin-borrow-equipment-page #detailTransferRemarksCard[hidden] {
+  display: none !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] thead th {
+  border-right-color: rgba(110, 231, 183, .13) !important;
+  background: linear-gradient(180deg, #102d20, #0b241b) !important;
+  color: #d1fae5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr {
+  background: #0b2d22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr:nth-child(even) {
+  background: #0d3325 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr:hover {
+  background: #12432e !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td {
+  border-right: 1px solid rgba(110, 231, 183, .06) !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] thead th {
+  border-right-color: #e1e9e3 !important;
+  background: linear-gradient(180deg, #f8fbf9, #edf5ef) !important;
+  color: #334b3c !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr:nth-child(even) {
+  background: #f7faf8 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody tr:hover {
+  background: #e8f5ed !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td {
+  border-right: 1px solid #eef2ef !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-transfer-reason {
+  border-color: #d9e8dd;
+  background: #f1f8f3;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-transfer-reason i {
+  color: #16834a;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table { min-width: 980px; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table th:nth-child(1) { width: 18%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table th:nth-child(2) { width: 26%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table th:nth-child(3) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table th:nth-child(4) { width: 16%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table th:nth-child(5) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] > table th:nth-child(6) { width: 12%; }
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] thead th {
+  padding: .76rem .68rem !important;
+  border-right: 1px solid rgba(110, 231, 183, .1) !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+  font-size: .64rem !important;
+  letter-spacing: .065em !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] thead th:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] thead th:nth-child(n+3) {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td {
+  padding: .78rem .72rem !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .12) !important;
+  line-height: 1.45 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr:hover {
+  box-shadow: inset 3px 0 #34d399;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:first-child,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:nth-child(2) {
+  font-weight: 650;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:nth-child(2) strong {
+  display: block;
+  color: var(--app-text);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:nth-child(2) .text-xs {
+  display: block;
+  margin-top: .2rem;
+  color: var(--app-text-secondary) !important;
+  font-size: .68rem !important;
+  letter-spacing: .025em;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:nth-child(n+3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:last-child {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:nth-child(5) .status-badge {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 5.2rem;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] thead th {
+  border-right-color: rgba(110, 231, 183, .13) !important;
+  background: linear-gradient(180deg, #102d20, #0b241b) !important;
+  color: #d1fae5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr {
+  background: #0b2d22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr:nth-child(even) {
+  background: #0d3325 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr:hover {
+  background: #12432e !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td {
+  border-right: 1px solid rgba(110, 231, 183, .06) !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] thead th {
+  border-right-color: #e1e9e3 !important;
+  background: linear-gradient(180deg, #f8fbf9, #edf5ef) !important;
+  color: #334b3c !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr:nth-child(even) {
+  background: #f7faf8 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody tr:hover {
+  background: #e8f5ed !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td {
+  border-right: 1px solid #eef2ef !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="borrow-history"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table { min-width: 1120px !important; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(1) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(2) { width: 24%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(3) { width: 12%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(4) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(5) { width: 12%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(6) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] > table th:nth-child(7) { width: 10%; }
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] thead th {
+  padding: .76rem .68rem !important;
+  border-right: 1px solid rgba(110, 231, 183, .1) !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+  color: #c9efda !important;
+  font-size: .64rem !important;
+  letter-spacing: .065em !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] thead th:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] thead th:nth-child(n+3) {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td {
+  padding: .78rem .72rem !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .12) !important;
+  line-height: 1.45 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr:hover {
+  box-shadow: inset 3px 0 #34d399;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:first-child,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(2) {
+  font-weight: 650;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(2) strong {
+  display: block;
+  color: var(--app-text);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(2) .text-xs {
+  display: block;
+  margin-top: .2rem;
+  color: var(--app-text-secondary) !important;
+  font-size: .68rem !important;
+  letter-spacing: .025em;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(4),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(5),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:last-child {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page .borrow-condition-badge {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  padding: .25rem .55rem;
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .1);
+  color: var(--app-text);
+  font-size: .7rem;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html body.admin-borrow-equipment-page .borrow-condition-badge[data-tone="good"] {
+  border-color: rgba(74, 222, 128, .28);
+  background: rgba(34, 197, 94, .12);
+  color: #86efac;
+}
+
+html body.admin-borrow-equipment-page .borrow-condition-badge[data-tone="attention"] {
+  border-color: rgba(251, 191, 36, .3);
+  background: rgba(245, 158, 11, .12);
+  color: #fcd34d;
+}
+
+html body.admin-borrow-equipment-page .borrow-condition-badge[data-tone="damaged"],
+html body.admin-borrow-equipment-page .borrow-condition-badge[data-tone="lost"] {
+  border-color: rgba(248, 113, 113, .3);
+  background: rgba(239, 68, 68, .12);
+  color: #fca5a5;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] thead th {
+  border-right-color: rgba(110, 231, 183, .13) !important;
+  background: linear-gradient(180deg, #102d20, #0b241b) !important;
+  color: #d1fae5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr {
+  background: #0b2d22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr:nth-child(even) {
+  background: #0d3325 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr:hover {
+  background: #12432e !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td {
+  border-right: 1px solid rgba(110, 231, 183, .06) !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] thead th {
+  border-right-color: #e1e9e3 !important;
+  background: linear-gradient(180deg, #f8fbf9, #edf5ef) !important;
+  color: #334b3c !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr:nth-child(even) {
+  background: #f7faf8 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody tr:hover {
+  background: #e8f5ed !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td {
+  border-right: 1px solid #eef2ef !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-condition-badge[data-tone="good"] {
+  border-color: #b7e4c4;
+  background: #eaf7ed;
+  color: #166534;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-condition-badge[data-tone="attention"] {
+  border-color: #f3d48a;
+  background: #fff8e6;
+  color: #8a5b00;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-condition-badge[data-tone="damaged"],
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-condition-badge[data-tone="lost"] {
+  border-color: #f1b6b6;
+  background: #fff0f0;
+  color: #9f3030;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) > table { min-width: 950px; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) > table th:nth-child(1) { width: 18%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) > table th:nth-child(2) { width: 26%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) > table th:nth-child(3) { width: 15%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) > table th:nth-child(4) { width: 27%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) > table th:nth-child(5) { width: 14%; }
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) thead th {
+  padding: .76rem .68rem !important;
+  border-right: 1px solid rgba(110, 231, 183, .1) !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+  font-size: .64rem !important;
+  letter-spacing: .065em !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) thead th:last-child {
+  border-right: 0 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) thead th:nth-child(3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) thead th:last-child {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td {
+  padding: .78rem .72rem !important;
+  border-bottom: 1px solid rgba(110, 231, 183, .12) !important;
+  line-height: 1.45 !important;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr:hover {
+  box-shadow: inset 3px 0 #34d399;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:first-child,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:nth-child(2) {
+  font-weight: 650;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:nth-child(2) strong {
+  display: block;
+  color: var(--app-text);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:nth-child(2) .text-xs {
+  display: block;
+  margin-top: .2rem;
+  color: var(--app-text-secondary) !important;
+  font-size: .68rem !important;
+  letter-spacing: .025em;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:nth-child(3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:last-child {
+  text-align: center;
+}
+
+html body.admin-borrow-equipment-page .borrow-rejection-reason {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: .42rem;
+  padding: .38rem .55rem;
+  border: 1px solid rgba(248, 113, 113, .2);
+  border-radius: .58rem;
+  background: rgba(239, 68, 68, .08);
+  color: var(--app-text);
+  font-size: .74rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html body.admin-borrow-equipment-page .borrow-rejection-reason i {
+  flex: 0 0 auto;
+  margin-top: .08rem;
+  color: #f87171;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) thead th {
+  border-right-color: rgba(110, 231, 183, .13) !important;
+  background: linear-gradient(180deg, #102d20, #0b241b) !important;
+  color: #d1fae5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr {
+  background: #0b2d22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr:nth-child(even) {
+  background: #0d3325 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr:hover {
+  background: #12432e !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td {
+  border-right: 1px solid rgba(110, 231, 183, .06) !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) thead th {
+  border-right-color: #e1e9e3 !important;
+  background: linear-gradient(180deg, #f8fbf9, #edf5ef) !important;
+  color: #334b3c !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr {
+  background: #ffffff !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr:nth-child(even) {
+  background: #faf8f8 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody tr:hover {
+  background: #e8f5ed !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td {
+  border-right: 1px solid #eef2ef !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel:is([data-workflow-page="rejected"], [data-workflow-page="cancelled"]) tbody td:last-child {
+  border-right: 0 !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-rejection-reason {
+  border-color: #f1d0ce;
+  background: #fff3f2;
+  color: #6d3330;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-rejection-reason i {
+  color: #c2413a;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="cancelled"] > table th:nth-child(1) { width: 17%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="cancelled"] > table th:nth-child(2) { width: 25%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="cancelled"] > table th:nth-child(3) { width: 14%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="cancelled"] > table th:nth-child(4) { width: 32%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="cancelled"] > table th:nth-child(5) { width: 12%; }
+
+html body.admin-borrow-equipment-page .borrow-cancellation-reason {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: .42rem;
+  padding: .38rem .55rem;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: .58rem;
+  background: rgba(148, 163, 184, .07);
+  color: var(--app-text-secondary);
+  font-size: .74rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html body.admin-borrow-equipment-page .borrow-cancellation-reason i {
+  flex: 0 0 auto;
+  margin-top: .08rem;
+  color: #aab8b0;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-cancellation-reason {
+  border-color: #dce5df;
+  background: #f5f7f6;
+  color: #52645a;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer .borrow-cancellation-reason i {
+  color: #718078;
+}
+
+/* Audit rows show only a quick summary; the View action opens the full event. */
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table th:nth-child(1) { width: 17%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table th:nth-child(2) { width: 22%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table th:nth-child(3) { width: 19%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table th:nth-child(4) { width: 15%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table th:nth-child(5) { width: 17%; }
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table th:nth-child(6) { width: 10%; }
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel thead th {
+  white-space: normal;
+  vertical-align: middle;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel tbody td {
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+  vertical-align: middle;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel .borrow-current-holder-name {
+  display: block;
+  font-weight: 700;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] thead th,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] tbody td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: middle;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] time,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-time {
+  display: block;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-time,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-secondary {
+  margin-top: .16rem;
+  color: #a9c8b6;
+  font-size: .68rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .status-badge {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] tbody td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-view-btn {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .38rem .62rem;
+  border: 1px solid rgba(74,222,128,.3);
+  border-radius: .62rem;
+  background: rgba(16,87,55,.34);
+  color: #d1fae5;
+  font-size: .72rem;
+  font-weight: 750;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-view-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(74,222,128,.58);
+  background: rgba(22,131,74,.52);
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal #closeAuditDetailsBtn {
+  width: 2.65rem;
+  height: 2.65rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(110,231,183,.18);
+  border-radius: 50%;
+  background: rgba(2,18,11,.44);
+  color: #d1fae5;
+}
+
+html body.admin-borrow-equipment-page #auditDetailsModalOverlay {
+  padding: .75rem !important;
+}
+
+html body.admin-borrow-equipment-page #auditDetailsModalOverlay .audit-details-modal {
+  box-sizing: border-box;
+  width: min(1080px, 100%) !important;
+  max-width: 100%;
+  max-height: min(86dvh, 820px) !important;
+  border-radius: 1.1rem;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .modal-header {
+  gap: .75rem;
+  padding: .8rem 1.1rem !important;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .modal-header > div:first-child > p {
+  margin-bottom: .2rem;
+  font-size: .78rem;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal #auditDetailsTitle {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.2;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .modal-body {
+  padding: .85rem 1.1rem 1rem !important;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid {
+  gap: .6rem !important;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid > .glass-card {
+  padding: .7rem;
+  border-radius: .85rem;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid .card-title {
+  margin-bottom: .5rem;
+  font-size: .84rem;
+  letter-spacing: .035em;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid .card-grid {
+  gap: .45rem;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid .card-item {
+  padding: .5rem .55rem;
+  border-radius: .65rem;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid .card-label {
+  margin-bottom: .12rem;
+  font-size: .7rem;
+  line-height: 1.25;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid .card-value {
+  font-size: .86rem;
+  line-height: 1.3;
+}
+
+html body.admin-borrow-equipment-page .audit-details-grid .card-value {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+html body.admin-borrow-equipment-page .audit-details-grid > .glass-card:last-child {
+  grid-column: 1 / -1;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal #auditDetailsStatus {
+  padding: .42rem .7rem;
+  font-size: .78rem;
+}
+
+html body.admin-borrow-equipment-page .audit-details-modal #closeAuditDetailsBtn {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+@media (max-width: 760px) {
+  html body.admin-borrow-equipment-page #auditDetailsModalOverlay .audit-details-modal {
+    width: 100% !important;
+    max-height: calc(100dvh - 1.5rem) !important;
+  }
+
+  html body.admin-borrow-equipment-page .audit-details-modal .modal-header,
+  html body.admin-borrow-equipment-page .audit-details-modal .modal-body {
+    padding: .75rem !important;
+  }
+
+  html body.admin-borrow-equipment-page .audit-details-modal .record-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  html body.admin-borrow-equipment-page .audit-details-grid > .glass-card:last-child {
+    grid-column: auto;
+  }
+
+  html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] > table {
+    min-width: 700px;
+  }
+
+  html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-view-btn {
+    width: 2.1rem;
+    padding: 0;
+    font-size: 0;
+  }
+
+  html body.admin-borrow-equipment-page #borrowRecordsTablePanel[aria-labelledby="tabAudit"] .audit-view-btn i {
+    font-size: .8rem;
+  }
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel .status-badge {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  max-width: 100%;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:nth-child(4),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="active"] tbody td:last-child,
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(3),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="returned"] tbody td:nth-child(4),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel[data-workflow-page="transfer-history"] tbody td:nth-child(4),
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel tbody td:last-child {
+  white-space: nowrap;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:not([aria-labelledby="tabAudit"]) tbody td:last-child .action-btn {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  margin: .1rem .12rem .1rem 0;
+  padding: .34rem .52rem;
+  border-radius: .62rem;
+  font-size: .72rem;
+  vertical-align: middle;
+}
+
+html body.admin-borrow-equipment-page #borrowRecordsTablePanel:not([aria-labelledby="tabAudit"]) tbody td:last-child .action-btn[aria-label] {
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+html body.admin-borrow-equipment-page .table-wrap .empty-state {
+  display: grid;
+  min-height: 5rem;
+  place-content: center;
+  gap: .2rem;
+}
+
+html body.admin-borrow-equipment-page .table-wrap tbody td {
+  padding: .62rem .72rem !important;
+  font-size: .78rem !important;
+  line-height: 1.4 !important;
+}
+
+html body.admin-borrow-equipment-page .table-wrap tbody tr {
+  transition: background-color .16s ease;
+}
+
+html body.admin-borrow-equipment-page :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid #4ade80 !important;
+  outline-offset: 2px;
+}
+
+html body.admin-borrow-equipment-page .pagination-row {
+  gap: .4rem;
+  margin-top: .6rem;
+}
+
+html body.admin-borrow-equipment-page #borrowPaginationControls .pagination-btn {
+  min-height: 2.2rem !important;
+  padding: .35rem .7rem !important;
+  font-size: .76rem !important;
+}
+
+html.theme-light body.admin-borrow-equipment-page .main-container.theme-light {
+  color: #183b2b;
+}
+
+html.theme-light body.admin-borrow-equipment-page .page-card {
+  border-color: #d1e0d5;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(24, 59, 38, .07);
+}
+
+html.theme-light body.admin-borrow-equipment-page .summary-card {
+  border-color: #d1e0d5;
+  background: linear-gradient(145deg, #fff, #f1f8f3);
+  color: #20352a;
+  box-shadow: 0 3px 12px rgba(24, 59, 38, .06);
+}
+
+html.theme-light body.admin-borrow-equipment-page .summary-card .label,
+html.theme-light body.admin-borrow-equipment-page .system-filter-row .field label {
+  color: #526c5c;
+}
+
+html.theme-light body.admin-borrow-equipment-page .summary-card .value {
+  color: #172b22;
+}
+
+html.theme-light body.admin-borrow-equipment-page .empty-state {
+  border-color: #d4e4d8;
+  background: #f7faf8;
+  color: #506758;
+}
+
+html.theme-light body.admin-borrow-equipment-page .modal-card {
+  border-color: #cbded1;
+  background: #fff;
+  color: #20352a;
+  box-shadow: 0 24px 70px rgba(24, 59, 38, .2);
+}
+
+html.theme-light body.admin-borrow-equipment-page .modal-card :is(h3, .section-title, .card-title, .card-value) {
+  color: #20352a !important;
+}
+
+@media (max-width: 1023px) {
+  html body.admin-borrow-equipment-page .main-container {
+    margin-left: 0 !important;
+    padding-right: .75rem !important;
+    padding-left: .75rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header:not(#comlab-header-specificity) {
+    inset: 0 !important;
+    width: 100% !important;
+    min-height: 3rem !important;
+    height: 3rem !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header #mobileMenuToggle {
+    position: static !important;
+    inset: auto !important;
+    z-index: auto !important;
+    display: inline-flex !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    min-height: 2.25rem !important;
+    flex: 0 0 2.25rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(74, 222, 128, .18) !important;
+    border-radius: .5rem !important;
+    background: rgba(6, 24, 17, .7) !important;
+    color: #a7f3d0 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    line-height: 1 !important;
+    vertical-align: middle;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-main {
+    height: 2.25rem !important;
+    min-height: 2.25rem !important;
+    align-items: center !important;
+    align-self: center !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-main h1 {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-actions {
+    height: 2.25rem !important;
+    min-height: 2.25rem !important;
+    min-width: max-content !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    align-self: center !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-actions > * {
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    transform: none !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .profile-theme-controls {
+    display: inline-flex !important;
+    height: 2rem !important;
+    flex: 0 0 2rem !important;
+    align-items: center !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .comlab-notification-button,
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .profile-theme-toggle,
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-profile-badge {
+    height: 2rem !important;
+    min-height: 2rem !important;
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    transform: none !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .profile-theme-toggle {
+    width: 2rem !important;
+    min-width: 2rem !important;
+    flex: 0 0 2rem !important;
+    padding: 0 !important;
+  }
+
+  html body.admin-borrow-equipment-page #sidebar {
+    width: min(88vw, 320px) !important;
+    min-width: min(88vw, 320px) !important;
+    max-width: min(88vw, 320px) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    border-radius: 0 1rem 1rem 0 !important;
+  }
+
+  html body.admin-borrow-equipment-page #sidebar.mobile-closed {
+    transform: translateX(-100%) !important;
+  }
+
+  html body.admin-borrow-equipment-page #sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html body.admin-borrow-equipment-page .borrow-page-header-spacer {
+    height: 3rem !important;
+    min-height: 3rem !important;
+    margin-bottom: .5rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-main {
+    flex: 1 1 auto !important;
+    gap: .4rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-actions {
+    gap: .3rem !important;
+  }
+
+  html body.admin-borrow-equipment-page .borrow-page-header .system-profile-badge-copy {
+    display: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html body.admin-borrow-equipment-page .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  html body.admin-borrow-equipment-page .search-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  html body.admin-borrow-equipment-page .system-filter-row .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  html body.admin-borrow-equipment-page .page-panel { padding: .68rem; }
+  html body.admin-borrow-equipment-page .table-wrap { max-height: 54vh !important; }
+}
+
+@media (max-width: 480px) {
+  html body.admin-borrow-equipment-page .borrow-page-header { padding-right: .5rem !important; padding-left: .5rem !important; }
+  html body.admin-borrow-equipment-page .borrow-page-header h1 { font-size: .84rem !important; }
+  html body.admin-borrow-equipment-page .borrow-page-header .system-profile-badge-copy { display: none; }
+  html body.admin-borrow-equipment-page .summary-grid { gap: .45rem !important; }
+  html body.admin-borrow-equipment-page .summary-card { min-height: 5.2rem !important; padding: .6rem !important; }
+  html body.admin-borrow-equipment-page .search-row { grid-template-columns: minmax(0, 1fr) !important; }
+  html body.admin-borrow-equipment-page .system-filter-row .field:first-child { grid-column: auto; }
+  html body.admin-borrow-equipment-page .tab-switcher { flex-wrap: nowrap; overflow-x: auto; padding: .1rem .1rem .35rem; }
+  html body.admin-borrow-equipment-page .tab-switcher .action-btn { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.admin-borrow-equipment-page *,
+  html body.admin-borrow-equipment-page *::before,
+  html body.admin-borrow-equipment-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Keep the borrow page title legible when the global light theme is active. */
+html body.app-shell.admin-borrow-equipment-page .borrow-page-header {
+  background: linear-gradient(180deg, #0e2419, #091a12) !important;
+  border-bottom: 1px solid rgba(74, 222, 128, .24) !important;
+}
+
+html body.app-shell.admin-borrow-equipment-page .borrow-page-header .system-dashboard-heading-main {
+  display: flex !important;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center !important;
+}
+
+html body.app-shell.admin-borrow-equipment-page .borrow-page-header h1 {
+  color: #e8f5ed !important;
+}
+
+/* Let the main register use the available viewport instead of ending midway down the page. */
+html body.admin-borrow-equipment-page #mainContainer > .page-card {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  min-height: max(27rem, calc(100vh - 4.35rem));
+  min-height: max(27rem, calc(100dvh - 4.35rem));
+}
+
+html body.admin-borrow-equipment-page #mainContainer > .page-card > .page-panel {
+  min-height: 100%;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel {
+  border: 1px solid #145A3E !important;
+  background: #082B20 !important;
+  color: #E5F5EC !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel table,
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody {
+  border-color: #145A3E !important;
+  background: #082B20 !important;
+  background-color: #082B20 !important;
+  background-image: none !important;
+  color: #E5F5EC !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel thead,
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel thead tr,
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel thead th {
+  border-color: #145A3E !important;
+  background: #0B241B !important;
+  background-color: #0B241B !important;
+  background-image: none !important;
+  color: #D1FAE5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody tr,
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody td {
+  border-color: #145A3E !important;
+  background-image: none !important;
+  color: #E5F5EC !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody tr {
+  background: #0B2D22 !important;
+  background-color: #0B2D22 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody td {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody tr:nth-child(even) {
+  background: #103829 !important;
+  background-color: #103829 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody tr:hover,
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody tr:hover td {
+  background: #164B35 !important;
+  background-color: #164B35 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel :is(
+  .text-xs,
+  .audit-time,
+  .audit-secondary
+) {
+  color: #A7C8B5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel .status-badge.status-approved {
+  border-color: #15803D !important;
+  background: #064E3B !important;
+  color: #86EFAC !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel .status-badge.status-rejected {
+  border-color: #991B1B !important;
+  background: #7F1D1D !important;
+  color: #FECACA !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel .status-badge.status-returned {
+  border-color: #15803D !important;
+  background: #064E3B !important;
+  color: #BBF7D0 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel .status-badge.status-cancelled {
+  border-color: #365C4B !important;
+  background: #1F3A31 !important;
+  color: #D1D5DB !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel .status-badge.status-pending {
+  border-color: #A16207 !important;
+  background: #78350F !important;
+  color: #FDE68A !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody td:last-child .action-btn {
+  border-color: #145A3E !important;
+  background: #0D3525 !important;
+  color: #D1FAE5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody td:last-child .action-btn:hover:not(:disabled) {
+  border-color: #1D8057 !important;
+  background: #164B35 !important;
+  color: #E5F5EC !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody td:last-child .action-btn.primary {
+  border-color: #0B6B46 !important;
+  background: #0B5A3D !important;
+  color: #D1FAE5 !important;
+}
+
+html.theme-dark body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel tbody td:last-child .action-btn :is(i, svg) {
+  color: inherit !important;
+}
+
+html.theme-light body.app-shell.admin-borrow-equipment-page #mainContainer #borrowRecordsTablePanel .status-badge.status-cancelled {
+  border-color: #D1D5DB;
+  background: #F3F4F6;
+  color: #4B5563;
+}

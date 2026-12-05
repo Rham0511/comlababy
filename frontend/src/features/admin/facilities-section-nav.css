@@ -1,0 +1,70 @@
+.facilities-section-nav {
+  --section-nav-active: #16834b;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.portal-shell[data-theme="dark"] .facilities-section-nav {
+  --section-nav-active: #55d18b;
+}
+
+.facilities-section-nav a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-height: 34px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.facilities-section-nav a:hover {
+  color: var(--section-nav-active);
+}
+
+.facilities-section-nav a.is-active {
+  border-bottom-color: var(--section-nav-active);
+  color: var(--section-nav-active);
+}
+
+.facilities-section-nav a:focus-visible {
+  outline: 2px solid var(--section-nav-active);
+  outline-offset: -2px;
+}
+
+.portal-content:has(> .facilities-inventory-page),
+.portal-content:has(> .facilities-assignment-page),
+.portal-content:has(> .equipment-availability-feature),
+.portal-content:has(> .borrow-equipment-feature) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px 14px 16px;
+}
+
+.facilities-inventory-page > .facilities-section-nav {
+  margin: 0;
+}
+
+.facilities-assignment-page > .facilities-section-nav,
+.equipment-availability-feature > .facilities-section-nav,
+.borrow-equipment-feature > .facilities-section-nav {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  .portal-content:has(> .facilities-inventory-page),
+  .portal-content:has(> .facilities-assignment-page),
+  .portal-content:has(> .equipment-availability-feature),
+  .portal-content:has(> .borrow-equipment-feature) {
+    padding: 10px 8px 14px;
+  }
+}

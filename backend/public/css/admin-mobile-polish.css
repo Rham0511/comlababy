@@ -1,0 +1,1621 @@
+/* Shared mobile polish for the admin pages shown in the mobile UI. */
+@media (max-width: 767px) {
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) .main-container {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.comlab-slim-page-header, .borrow-page-header, .system-dashboard-heading) {
+    box-sizing: border-box !important;
+    min-height: 3.45rem !important;
+    height: 3.45rem !important;
+    padding: .4rem .8rem !important;
+    gap: .55rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+    border-radius: 0 !important;
+    background: linear-gradient(135deg, rgba(7, 35, 23, .98), rgba(4, 22, 15, .98)) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2) !important;
+    backdrop-filter: blur(16px) saturate(1.12);
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) .comlab-slim-page-header:not(#comlab-header-specificity) {
+    inset: 0 !important;
+    width: 100% !important;
+    z-index: 1100 !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) .comlab-page-header-spacer {
+    height: 3.45rem !important;
+    min-height: 3.45rem !important;
+    margin-bottom: .65rem !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.system-dashboard-heading-main, .header-left) {
+    display: flex !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    gap: .65rem !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.system-dashboard-heading-actions, .header-actions, .header-right) {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: .4rem !important;
+    margin-left: auto !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(#mobileMenuToggle, .menu-toggle, .profile-theme-toggle, .comlab-notification-button, [data-comlab-notification-button]) {
+    position: static !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    width: 2.5rem !important;
+    min-width: 2.5rem !important;
+    height: 2.5rem !important;
+    min-height: 2.5rem !important;
+    flex: 0 0 2.5rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(110, 231, 183, .23) !important;
+    border-radius: .8rem !important;
+    background: rgba(14, 67, 43, .64) !important;
+    color: #a7f3d0 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+    line-height: 1 !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.system-profile-badge, .user-profile, .campus-chip) {
+    box-sizing: border-box !important;
+    min-height: 2.5rem !important;
+    border: 1px solid rgba(110, 231, 183, .23) !important;
+    border-radius: .8rem !important;
+    background: rgba(14, 67, 43, .48) !important;
+    box-shadow: none !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) .system-profile-badge-avatar {
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+    flex-basis: 1.85rem !important;
+    border-radius: .58rem !important;
+    font-size: .7rem !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.comlab-page-heading-title, .borrow-page-header h1) {
+    min-width: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    color: #e5f7ec !important;
+    font-size: .98rem !important;
+    font-weight: 750 !important;
+    letter-spacing: -.015em !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.equipment-assignment-page .assignment-content {
+    padding: .7rem .75rem 1rem !important;
+  }
+
+  html body.app-shell.equipment-assignment-page :is(.assignment-controls, .assignment-bulk-controls, .assignment-table-card) {
+    border-radius: 1.15rem !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .14) !important;
+  }
+
+  html body.app-shell.equipment-assignment-page .assignment-controls {
+    gap: .75rem !important;
+    padding: .85rem !important;
+  }
+
+  html body.app-shell.equipment-assignment-page .assignment-toolbar-copy h2 {
+    font-size: clamp(1.2rem, 5.2vw, 1.55rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  html body.app-shell.equipment-assignment-page .assignment-bulk-controls {
+    padding: .75rem !important;
+  }
+
+  html body.app-shell.equipment-assignment-page .assignment-table-scroll,
+  html body.app-shell.admin-borrow-equipment-page .table-wrap,
+  html body.app-shell.laboratory-schedules-page .schedule-calendar-scroll {
+    max-width: 100% !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #318451 rgba(7, 25, 16, .9);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html body.app-shell.reports-page .report-table-shell {
+    max-width: 100% !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html body.app-shell:is(.equipment-assignment-page, .admin-borrow-equipment-page, .laboratory-schedules-page)
+    :is(.assignment-table-scroll, .table-wrap, .schedule-calendar-scroll)::-webkit-scrollbar {
+    width: .55rem;
+    height: .55rem;
+  }
+
+  html body.app-shell:is(.equipment-assignment-page, .admin-borrow-equipment-page, .laboratory-schedules-page)
+    :is(.assignment-table-scroll, .table-wrap, .schedule-calendar-scroll)::-webkit-scrollbar-thumb {
+    border: 1px solid rgba(7, 25, 16, .9);
+    border-radius: 999px;
+    background: #318451;
+  }
+
+  html body.app-shell.faculty-management-page .main-container {
+    padding: .65rem .8rem 1rem !important;
+  }
+
+  html body.app-shell.faculty-management-page .page-wrap {
+    width: 100%;
+  }
+
+  html body.app-shell.faculty-management-page :is(.hero, .panel) {
+    border-radius: 1.2rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+  }
+
+  html body.app-shell.faculty-management-page .panel {
+    padding: 1rem !important;
+  }
+
+  html body.app-shell.faculty-management-page .faculty-form :is(input, select, .password-wrap) {
+    min-height: 3.1rem;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .main-container {
+    padding: .45rem .75rem 1rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .borrow-page-header-spacer {
+    height: 3.45rem !important;
+    min-height: 3.45rem !important;
+    margin-bottom: .65rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .page-card {
+    border-radius: 1.2rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .page-panel {
+    padding: .8rem !important;
+  }
+
+  html body.app-shell.admin-borrow-equipment-page .summary-card {
+    border-radius: 1rem !important;
+  }
+
+  html body.app-shell.laboratory-schedules-page .main-container > .page-content {
+    padding: .55rem .7rem 1rem !important;
+  }
+
+  html body.app-shell.laboratory-schedules-page .schedule-manager-card {
+    padding: .9rem !important;
+    border-radius: 1.2rem !important;
+  }
+
+  html body.app-shell.laboratory-schedules-page .schedule-calendar-scroll {
+    border: 1px solid rgba(110, 231, 183, .16);
+    border-radius: .9rem;
+  }
+
+  html body.app-shell.reports-page .page-content {
+    gap: .7rem !important;
+    padding-top: .55rem !important;
+  }
+
+  html body.app-shell.reports-page .report-card-surface {
+    padding: .85rem !important;
+    border-radius: 1.2rem !important;
+  }
+
+  html.theme-light body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.comlab-slim-page-header, .borrow-page-header, .system-dashboard-heading) {
+    border-bottom-color: #d7e7dc !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(242, 249, 244, .98)) !important;
+    box-shadow: 0 8px 24px rgba(27, 74, 48, .1) !important;
+  }
+
+  html.theme-light body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.profile-theme-toggle, .comlab-notification-button, [data-comlab-notification-button], #mobileMenuToggle, .menu-toggle) {
+    border-color: #d0e3d6 !important;
+    background: #f1f8f3 !important;
+    color: #17623a !important;
+  }
+}
+
+/* Final cascade guard for this page's light theme, after shared responsive rules. */
+html.theme-light body.app-shell.technician-accomplishments-page :is(.main-container, .wrap, .hero, .panel, .report, .detail-field, .time-details span, .stats span) {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #1f2937 !important;
+  border-color: #dce5df !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+  min-height: 100vh !important;
+  margin-left: var(--sidebar-width, 280px) !important;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem) 1.5rem !important;
+  background: #f4f7f5 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .wrap {
+  width: calc(100% - var(--sidebar-width, 280px)) !important;
+  max-width: calc(100% - var(--sidebar-width, 280px)) !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page :is(.main-container, .wrap)::before,
+html.theme-light body.app-shell.technician-accomplishments-page :is(.main-container, .wrap)::after,
+html.theme-light body.app-shell.technician-accomplishments-page .page-content::before {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel :is(input, select, textarea) {
+  border-color: #dce5df !important;
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .report:hover {
+  background: #f0fdf4 !important;
+  border-color: #15803d !important;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, .08) !important;
+}
+
+@media (max-width: 767px) {
+  html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+    margin-left: 0 !important;
+    padding: 4rem .75rem 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) :is(.system-profile-badge-copy, .user-info, .campus-chip > span) {
+    display: none !important;
+  }
+
+  html body.app-shell.faculty-management-page .faculty-header-actions .campus-chip {
+    max-width: 7rem;
+    gap: .3rem !important;
+    padding: .1rem .5rem !important;
+  }
+
+  html body.app-shell.faculty-management-page .campus-chip strong {
+    max-width: 4.3rem;
+    overflow: hidden;
+    font-size: .68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Technician Accomplishments: keep the review workspace on one clean surface
+   in light mode. The shared shell has legacy dark panel rules with !important,
+   so this page-specific layer is intentionally loaded last and scoped tightly. */
+html.theme-light body.app-shell.technician-accomplishments-page {
+  --page: #f4f7f5 !important;
+  --panel: #ffffff !important;
+  --surface: #ffffff !important;
+  --text: #1f2937 !important;
+  --muted: #64748b !important;
+  --line: #dce5df !important;
+  --accent: #15803d !important;
+  background: #f4f7f5 !important;
+  background-image: none !important;
+  color: #1f2937 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+  box-sizing: border-box !important;
+  width: calc(100% - var(--sidebar-width, 280px)) !important;
+  max-width: calc(100% - var(--sidebar-width, 280px)) !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .wrap {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+  min-height: 100vh !important;
+  width: calc(100% - var(--sidebar-width, 280px)) !important;
+  max-width: calc(100% - var(--sidebar-width, 280px)) !important;
+  margin-left: var(--sidebar-width, 280px) !important;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem) 1.5rem !important;
+  background: #f4f7f5 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .main-container::before,
+html.theme-light body.app-shell.technician-accomplishments-page .main-container::after,
+html.theme-light body.app-shell.technician-accomplishments-page .page-content::before,
+html.theme-light body.app-shell.technician-accomplishments-page .wrap::before,
+html.theme-light body.app-shell.technician-accomplishments-page .wrap::after {
+  display: none !important;
+  background: none !important;
+  opacity: 0 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .hero,
+html.theme-light body.app-shell.technician-accomplishments-page .panel,
+html.theme-light body.app-shell.technician-accomplishments-page .report,
+html.theme-light body.app-shell.technician-accomplishments-page .detail-field,
+html.theme-light body.app-shell.technician-accomplishments-page .time-details span,
+html.theme-light body.app-shell.technician-accomplishments-page .stats span {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #dce5df !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .hero {
+  min-height: 3.1rem !important;
+  margin: 0 0 .9rem !important;
+  padding: .75rem 1rem !important;
+  border-radius: .75rem !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 1rem !important;
+  border-radius: .85rem !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(10rem, auto) minmax(0, 1fr) !important;
+  align-items: end !important;
+  gap: .8rem !important;
+  margin-bottom: .9rem !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .toolbar > div:first-child {
+  min-width: 10rem !important;
+  margin: 0 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .filters {
+  display: grid !important;
+  min-width: 0 !important;
+  grid-template-columns: minmax(12rem, 1fr) minmax(9rem, .7fr) minmax(8rem, .7fr) 2.35rem !important;
+  align-items: end !important;
+  gap: .5rem !important;
+  flex: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .search-field,
+html.theme-light body.app-shell.technician-accomplishments-page .filter-field {
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel input,
+html.theme-light body.app-shell.technician-accomplishments-page .panel select,
+html.theme-light body.app-shell.technician-accomplishments-page .panel textarea {
+  border: 1px solid #dce5df !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel input::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel :is(input, select, textarea):focus {
+  border-color: #15803d !important;
+  outline: 2px solid rgba(21, 128, 61, .2) !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .filter-field > span,
+html.theme-light body.app-shell.technician-accomplishments-page .count,
+html.theme-light body.app-shell.technician-accomplishments-page .sub,
+html.theme-light body.app-shell.technician-accomplishments-page .preview,
+html.theme-light body.app-shell.technician-accomplishments-page .notice,
+html.theme-light body.app-shell.technician-accomplishments-page .pagination,
+html.theme-light body.app-shell.technician-accomplishments-page .page-controls label,
+html.theme-light body.app-shell.technician-accomplishments-page .detail-label {
+  color: #64748b !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page :is(.toolbar > div:first-child strong, .name, .preview-equipment, .detail-value, .report, .report a) {
+  color: #1f2937 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .report:hover {
+  border-color: #15803d !important;
+  background: #f0fdf4 !important;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, .08) !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .details,
+html.theme-light body.app-shell.technician-accomplishments-page .pagination {
+  border-color: #dce5df !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .badge {
+  border-color: #b7d8c1 !important;
+  background: #f0fdf4 !important;
+  color: #166534 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .badge.approved {
+  border-color: #86efac !important;
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .badge.reviewed {
+  border-color: #facc15 !important;
+  background: #fef3c7 !important;
+  color: #854d0e !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .badge.draft {
+  border-color: #cbd5e1 !important;
+  background: #f8fafc !important;
+  color: #64748b !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .btn.feedback,
+html.theme-light body.app-shell.technician-accomplishments-page .page-controls .btn {
+  border-color: #dce5df !important;
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .btn.feedback:hover:not(:disabled),
+html.theme-light body.app-shell.technician-accomplishments-page .page-controls .btn:hover:not(:disabled) {
+  border-color: #15803d !important;
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+}
+
+@media (max-width: 900px) {
+  html.theme-light body.app-shell.technician-accomplishments-page .toolbar {
+    display: block !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .toolbar > div:first-child {
+    margin-bottom: .7rem !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, .7fr) minmax(8rem, .7fr) 2.35rem !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .filters .search-field {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+    margin-left: 0 !important;
+    padding: 4rem .75rem 1rem !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .toolbar {
+    display: block !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.35rem !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .filters .search-field {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 520px) {
+  html.theme-light body.app-shell.technician-accomplishments-page .filters {
+    grid-template-columns: minmax(0, 1fr) 2.35rem !important;
+  }
+
+  html.theme-light body.app-shell.technician-accomplishments-page .filter-field {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  html body.app-shell.faculty-management-page .campus-chip strong {
+    display: none !important;
+  }
+
+  html body.app-shell.faculty-management-page .faculty-header-actions .campus-chip {
+    width: 2.5rem;
+    justify-content: center;
+    padding: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) *,
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) *::before,
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page
+  ) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Mobile layout refinements for report review, archive, and profile screens. */
+@media (max-width: 767px) {
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page) .main-container {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(.comlab-slim-page-header, .system-dashboard-heading) {
+    box-sizing: border-box !important;
+    min-height: 3.45rem !important;
+    height: 3.45rem !important;
+    padding: .4rem .8rem !important;
+    gap: .55rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .2) !important;
+    border-radius: 0 !important;
+    background: linear-gradient(135deg, rgba(7, 35, 23, .98), rgba(4, 22, 15, .98)) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2) !important;
+    backdrop-filter: blur(16px) saturate(1.12);
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    .comlab-slim-page-header:not(#comlab-header-specificity) {
+    inset: 0 !important;
+    width: 100% !important;
+    z-index: 1100 !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    .comlab-page-header-spacer {
+    height: 3.45rem !important;
+    min-height: 3.45rem !important;
+    margin-bottom: .65rem !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(.system-dashboard-heading-main, .header-left) {
+    display: flex !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    gap: .65rem !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(.system-dashboard-heading-actions, .header-actions, .header-right) {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: .4rem !important;
+    margin-left: auto !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(#mobileMenuToggle, .menu-toggle, .profile-theme-toggle, .comlab-notification-button, [data-comlab-notification-button]) {
+    position: static !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    width: 2.5rem !important;
+    min-width: 2.5rem !important;
+    height: 2.5rem !important;
+    min-height: 2.5rem !important;
+    flex: 0 0 2.5rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(110, 231, 183, .23) !important;
+    border-radius: .8rem !important;
+    background: rgba(14, 67, 43, .64) !important;
+    color: #a7f3d0 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+    line-height: 1 !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(.system-profile-badge, .user-profile) {
+    box-sizing: border-box !important;
+    min-height: 2.5rem !important;
+    border: 1px solid rgba(110, 231, 183, .23) !important;
+    border-radius: .8rem !important;
+    background: rgba(14, 67, 43, .48) !important;
+    box-shadow: none !important;
+  }
+
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    .system-profile-badge-avatar {
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+    flex-basis: 1.85rem !important;
+    border-radius: .58rem !important;
+    font-size: .7rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .main-container {
+    padding: .7rem .75rem 1rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .wrap {
+    max-width: none;
+  }
+
+  html body.app-shell.technician-accomplishments-page .panel {
+    padding: .85rem !important;
+    border-radius: 1.15rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .toolbar {
+    display: block;
+  }
+
+  html body.app-shell.technician-accomplishments-page .toolbar > div:first-child {
+    margin-bottom: .65rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .filters {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.8rem;
+    flex: none;
+    gap: .45rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .filters .search-field {
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+
+  html body.app-shell.technician-accomplishments-page .filter-field {
+    min-width: 0;
+  }
+
+  html body.app-shell.technician-accomplishments-page .refresh-button {
+    width: 2.8rem;
+    height: 2.8rem;
+    align-self: end;
+  }
+
+  html body.app-shell.technician-accomplishments-page .report {
+    padding: .8rem;
+    border-radius: .9rem;
+  }
+
+  html body.app-shell.archived-records-page .page-content {
+    padding: .45rem .7rem 1rem !important;
+  }
+
+  html body.app-shell.archived-records-page .archive-page-actions {
+    justify-content: flex-start;
+    margin: 0 0 .55rem;
+  }
+
+  html body.app-shell.archived-records-page .archive-back-link {
+    min-height: 2.65rem;
+    border-radius: .8rem;
+    padding: .55rem .85rem;
+    box-shadow: 0 8px 18px rgba(22, 163, 74, .16);
+  }
+
+  html body.app-shell.archived-records-page .archived-records-panel {
+    border-radius: 1.15rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+  }
+
+  html body.app-shell.archived-records-page .archive-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .6rem;
+    padding: .75rem;
+  }
+
+  html body.app-shell.archived-records-page .archive-toolbar-copy {
+    min-width: 0;
+    margin: 0;
+  }
+
+  html body.app-shell.archived-records-page .archive-select-all {
+    justify-self: end;
+  }
+
+  html body.app-shell.archived-records-page .archive-search-wrap {
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+
+  html body.app-shell.archived-records-page .archive-actions {
+    display: grid;
+    width: 100%;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  html body.app-shell.archived-records-page .archive-action-button {
+    min-width: 0;
+    min-height: 2.75rem;
+    gap: .32rem;
+    padding: .45rem .5rem;
+    border-radius: .75rem;
+    font-size: .72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  html body.app-shell.archived-records-page .archive-table-wrap {
+    max-width: 100%;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-content {
+    padding: .55rem .75rem 1rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-heading {
+    align-items: center !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-heading .system-dashboard-heading-main > div {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-heading h1 {
+    min-width: 0;
+    overflow: hidden;
+    font-size: .98rem !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-heading p {
+    display: none !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-layout {
+    gap: .75rem;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-summary {
+    min-height: 0;
+    padding: 1rem .85rem;
+    border-radius: 1.15rem;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-avatar {
+    width: 4.75rem;
+    height: 4.75rem;
+    margin: .3rem 0 .65rem;
+    font-size: 1.4rem;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-summary-note {
+    margin-top: .65rem;
+    font-size: .78rem;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-panels {
+    gap: .7rem;
+    padding: .75rem;
+    border-radius: 1.15rem;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-panel {
+    padding: .85rem;
+    border-radius: .9rem;
+  }
+
+  html.theme-light body.app-shell.admin-profile-page .main-container.theme-light .admin-profile-field input {
+    border-color: #c7d8cc !important;
+    background: #fff !important;
+    color: #17281d !important;
+  }
+
+  html.theme-light body.app-shell.admin-profile-page .main-container.theme-light .admin-profile-field input[readonly] {
+    background: #f2f7f3 !important;
+    color: #52685a !important;
+  }
+
+  html.theme-dark body.app-shell.admin-profile-page .main-container.theme-dark .admin-profile-field input {
+    border-color: #315d43 !important;
+    background: #0e281b !important;
+    color: #f0fdf4 !important;
+  }
+
+  html.theme-dark body.app-shell.admin-profile-page .main-container.theme-dark .admin-profile-field input[readonly] {
+    background: #112a1d !important;
+    color: #bdd1c2 !important;
+  }
+
+  html.theme-light body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(.comlab-slim-page-header, .system-dashboard-heading) {
+    border-bottom-color: #d7e7dc !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(242, 249, 244, .98)) !important;
+    box-shadow: 0 8px 24px rgba(27, 74, 48, .1) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html body.app-shell:is(.technician-accomplishments-page, .archived-records-page, .admin-profile-page)
+    :is(.system-profile-badge-copy, .user-info) {
+    display: none !important;
+  }
+}
+
+/* Align the mobile toolbar and profile surfaces with the app's actual theme state. */
+@media (max-width: 767px) {
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-slim-page-header {
+    position: fixed !important;
+    inset: env(safe-area-inset-top, 0px) 0 auto 0 !important;
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 3.2rem !important;
+    min-height: 3.2rem !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: .5rem !important;
+    padding: .35rem .65rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(110, 231, 183, .22) !important;
+    border-radius: 0 !important;
+    background: rgba(5, 28, 19, .97) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .2) !important;
+    backdrop-filter: blur(16px) saturate(1.12);
+    z-index: 1201 !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-page-header-spacer {
+    height: calc(3.2rem + env(safe-area-inset-top, 0px)) !important;
+    min-height: calc(3.2rem + env(safe-area-inset-top, 0px)) !important;
+    margin-bottom: .65rem !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-slim-page-header :is(.system-dashboard-heading-main, .header-left) {
+    display: flex !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: .55rem !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-slim-page-header :is(.system-dashboard-heading-actions, .header-actions, .header-right, .header-icons) {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: .35rem !important;
+    margin-left: auto !important;
+  }
+
+  html body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-slim-page-header :is(#mobileMenuToggle, .menu-toggle, .profile-theme-toggle, .comlab-notification-button, [data-comlab-notification-button]) {
+    position: static !important;
+    inset: auto !important;
+    box-sizing: border-box !important;
+    width: 2.35rem !important;
+    min-width: 2.35rem !important;
+    height: 2.35rem !important;
+    min-height: 2.35rem !important;
+    flex: 0 0 2.35rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: .72rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .comlab-slim-page-header h1 {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    font-size: .92rem !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  html body.app-shell.admin-profile-page .comlab-slim-page-header p {
+    display: none !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-content {
+    padding: .65rem .75rem 1.25rem !important;
+  }
+
+  html.theme-light body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-slim-page-header {
+    border-bottom-color: #d7e7dc !important;
+    background: rgba(255, 255, 255, .97) !important;
+  }
+
+  html.theme-light body.app-shell:is(
+    .equipment-assignment-page,
+    .faculty-management-page,
+    .admin-borrow-equipment-page,
+    .laboratory-schedules-page,
+    .reports-page,
+    .technician-accomplishments-page,
+    .archived-records-page,
+    .admin-profile-page
+  ) .comlab-slim-page-header :is(h1, .comlab-page-heading-title) {
+    color: #173b2a !important;
+  }
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-summary,
+html.dark body.app-shell.admin-profile-page .admin-profile-panels,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-summary,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-panels {
+  border-color: rgba(110, 231, 183, .18) !important;
+  background-color: #0b2117 !important;
+  color: #e7f5ec !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .18) !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-summary,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-summary {
+  background-image: radial-gradient(circle at 50% 20%, rgba(29, 134, 82, .24), #0b2117 72%) !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-panel,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-panel {
+  border-color: rgba(110, 231, 183, .15) !important;
+  background: #0e281b !important;
+  color: #e7f5ec !important;
+}
+
+html.dark body.app-shell.admin-profile-page :is(.admin-profile-name, .admin-profile-panel h2),
+html body.app-shell.admin-profile-page #mainContainer.theme-dark :is(.admin-profile-name, .admin-profile-panel h2) {
+  color: #e7f5ec !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-kicker,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-kicker {
+  color: #6ee7b7 !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-role,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-role {
+  border-color: #286647 !important;
+  background: #0d3524 !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-panel h2 i,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-panel h2 i {
+  color: #4ade80 !important;
+}
+
+html.dark body.app-shell.admin-profile-page :is(.admin-profile-summary-note, .admin-profile-panel-intro, .admin-profile-security-note),
+html body.app-shell.admin-profile-page #mainContainer.theme-dark :is(.admin-profile-summary-note, .admin-profile-panel-intro, .admin-profile-security-note) {
+  color: #a8c7b2 !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-field label,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-field label {
+  color: #c2ddca !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-field input,
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-field input {
+  border-color: #315d43 !important;
+  background: #081b12 !important;
+  color: #f0fdf4 !important;
+}
+
+html.dark body.app-shell.admin-profile-page .admin-profile-field input[readonly],
+html body.app-shell.admin-profile-page #mainContainer.theme-dark .admin-profile-field input[readonly] {
+  background: #10271b !important;
+  color: #bdd1c2 !important;
+}
+
+html.theme-light body.app-shell.admin-profile-page .admin-profile-summary,
+html.theme-light body.app-shell.admin-profile-page .admin-profile-panels,
+html body.app-shell.admin-profile-page #mainContainer.theme-light .admin-profile-summary,
+html body.app-shell.admin-profile-page #mainContainer.theme-light .admin-profile-panels {
+  border-color: #cfe0d4 !important;
+  background-color: #f7faf8 !important;
+  color: #17281d !important;
+}
+
+html.theme-light body.app-shell.admin-profile-page .admin-profile-panel,
+html body.app-shell.admin-profile-page #mainContainer.theme-light .admin-profile-panel {
+  border-color: #d8e6dc !important;
+  background: #fff !important;
+  color: #17281d !important;
+}
+
+@media (max-width: 767px) {
+  html body.app-shell.admin-profile-page .admin-profile-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: .75rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-summary {
+    min-height: 0 !important;
+    padding: 1.1rem .95rem !important;
+    border-radius: 1.1rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-panels {
+    gap: .7rem !important;
+    padding: .7rem !important;
+    border-radius: 1.1rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-panel {
+    padding: .9rem !important;
+    border-radius: .9rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-field-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: .7rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-field input {
+    min-height: 3rem !important;
+  }
+
+  html body.app-shell.admin-profile-page .admin-profile-submit {
+    min-height: 2.8rem !important;
+  }
+}
+
+/* Keep the technician review page's light surfaces last in the cascade. */
+html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+  width: calc(100% - var(--sidebar-width, 280px)) !important;
+  max-width: calc(100% - var(--sidebar-width, 280px)) !important;
+  margin-left: var(--sidebar-width, 280px) !important;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem) 1.5rem !important;
+  background: #f4f7f5 !important;
+  background-image: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .wrap,
+html.theme-light body.app-shell.technician-accomplishments-page .panel,
+html.theme-light body.app-shell.technician-accomplishments-page .report,
+html.theme-light body.app-shell.technician-accomplishments-page .detail-field,
+html.theme-light body.app-shell.technician-accomplishments-page .time-details span,
+html.theme-light body.app-shell.technician-accomplishments-page .stats span {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #dce5df !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .panel :is(input, select, textarea) {
+  border-color: #dce5df !important;
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page :is(.main-container, .wrap)::before,
+html.theme-light body.app-shell.technician-accomplishments-page :is(.main-container, .wrap)::after,
+html.theme-light body.app-shell.technician-accomplishments-page .page-content::before {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page .report:hover {
+  background: #f0fdf4 !important;
+  border-color: #15803d !important;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, .08) !important;
+}
+
+@media (max-width: 767px) {
+  html.theme-light body.app-shell.technician-accomplishments-page .main-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 4rem .75rem 1rem !important;
+  }
+}
+
+html body.app-shell.technician-accomplishments-page.app-content-embedded > .main-container {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page.app-content-embedded > .main-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+}
+
+html.theme-light body.app-shell.technician-accomplishments-page.app-content-embedded .wrap {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1480px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+html.theme-light body.app-shell.laboratory-schedules-page.schedule-embedded > .main-container > .page-content {
+  padding: 0 !important;
+  background: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.laboratory-schedules-page.schedule-embedded > .main-container > .page-content::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1200px) {
+  html body.app-shell.technician-accomplishments-page .main-container {
+    padding: .75rem 1rem 1rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .panel {
+    padding: .75rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .toolbar {
+    gap: .55rem !important;
+    margin-bottom: .6rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .toolbar > div:first-child strong {
+    font-size: 1rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .count {
+    margin-top: .12rem;
+    font-size: .7rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .filters {
+    grid-template-columns: minmax(10rem, 1fr) minmax(8rem, .7fr) minmax(7rem, .7fr) 2rem !important;
+    gap: .35rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .filter-field {
+    font-size: .68rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .panel :is(input, select, textarea) {
+    min-height: 2rem !important;
+    padding: .42rem .58rem !important;
+    font-size: .8rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .filters .search-field input {
+    padding-left: 2rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .refresh-button {
+    width: 2rem !important;
+    height: 2rem !important;
+    min-height: 2rem !important;
+    flex-basis: 2rem !important;
+    font-size: .8rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .reports {
+    gap: .45rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .report {
+    padding: .55rem .75rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .report-row {
+    grid-template-columns: minmax(150px, .78fr) minmax(190px, 1.35fr) auto;
+    gap: .35rem .75rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .name {
+    font-size: .95rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page :is(.sub, .preview, .badge, .time-details span, .details summary) {
+    font-size: .7rem !important;
+  }
+
+  html body.app-shell.technician-accomplishments-page .badge {
+    padding: .22rem .42rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .details {
+    margin-top: .35rem;
+    padding-top: .3rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .detail-body {
+    padding: .6rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .detail-grid {
+    gap: .5rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .detail-field {
+    padding: .6rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .detail-label {
+    font-size: .68rem;
+  }
+
+  html body.app-shell.technician-accomplishments-page .detail-value {
+    font-size: .8rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html body.app-shell.archived-records-page .archive-table-wrap {
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  html body.app-shell.archived-records-page .archived-records-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  html body.app-shell.archived-records-page .archived-records-table thead {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows {
+    display: grid !important;
+    gap: .55rem;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row {
+    display: grid !important;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0 .45rem;
+    margin: 0 !important;
+    padding: .55rem .7rem;
+    border: 1px solid var(--archive-line) !important;
+    border-radius: .85rem !important;
+    background: var(--archive-surface) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row.is-search-hidden,
+  html body.app-shell.archived-records-page #archiveRows > tr[hidden] {
+    display: none !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row > td {
+    width: auto !important;
+    min-width: 0;
+    padding: .45rem 0 !important;
+    border-bottom: 1px solid var(--archive-line) !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row > td:first-child {
+    display: flex !important;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    padding: .25rem 0 !important;
+    border: 0 !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row > td:nth-child(2) {
+    display: block !important;
+    grid-column: 2;
+    grid-row: 1;
+    padding: .25rem .1rem .55rem !important;
+    text-align: left !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row > td:nth-child(n + 3) {
+    display: grid !important;
+    grid-column: 1 / -1;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row > td:nth-child(n + 3)::before {
+    color: var(--archive-muted);
+    content: attr(data-label);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row > td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  html body.app-shell.archived-records-page .archive-record-title {
+    display: block;
+    font-size: .84rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  html body.app-shell.archived-records-page .archive-type-badge {
+    white-space: normal;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row .archive-actions {
+    display: flex !important;
+    width: auto !important;
+    grid-column: auto !important;
+    grid-template-columns: none !important;
+    justify-content: flex-start;
+    gap: .45rem;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-record-row .archive-action-button {
+    width: 2.75rem !important;
+    min-width: 2.75rem !important;
+    min-height: 2.75rem !important;
+    height: 2.75rem !important;
+    padding: 0 !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-empty-row {
+    display: block !important;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html body.app-shell.archived-records-page #archiveRows > .archive-empty-row > td {
+    display: block !important;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+  }
+
+  html body.app-shell.archived-records-page .archive-pagination-footer {
+    padding-right: 0;
+  }
+}

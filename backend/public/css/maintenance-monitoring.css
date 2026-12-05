@@ -1,0 +1,1785 @@
+/* Maintenance Monitoring - Service Desk button system */
+#mainContainer #maintenance-monitoring {
+  --maintenance-button-height: 2.5rem;
+}
+
+#mainContainer #maintenance-monitoring button,
+#mainContainer #maintenance-monitoring input,
+#mainContainer #maintenance-monitoring select {
+  font-family: inherit;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-report-tabs {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-report-tab {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .55rem .8rem;
+  border: 1px solid #B8C9BF;
+  border-radius: .65rem;
+  background: #FFFFFF;
+  color: #475569;
+  font-size: .82rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-report-tab:hover {
+  border-color: #16A34A;
+  background: #DCFCE7;
+  color: #166534;
+  transform: translateY(-1px);
+}
+
+#mainContainer #maintenance-monitoring .maintenance-report-tab.active,
+#mainContainer #maintenance-monitoring .maintenance-report-tab[aria-selected="true"] {
+  border-color: #16A34A;
+  background: #16A34A;
+  color: #FFFFFF;
+  transform: none;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-tab-count {
+  display: inline-flex;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 .32rem;
+  border: 0;
+  border-radius: 999px;
+  background: #DCFCE7;
+  color: #166534;
+  font-size: .68rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-report-tab.active .maintenance-tab-count,
+#mainContainer #maintenance-monitoring .maintenance-report-tab[aria-selected="true"] .maintenance-tab-count {
+  background: rgba(255, 255, 255, .22);
+  color: #FFFFFF;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-refresh-button {
+  display: inline-flex;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #B8C9BF;
+  border-radius: .65rem;
+  background: #FFFFFF;
+  color: #166534;
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-refresh-button:hover:not(:disabled) {
+  border-color: #16A34A;
+  background: #DCFCE7;
+  color: #166534;
+  transform: translateY(-1px);
+}
+
+#mainContainer #maintenance-monitoring .maintenance-refresh-button:disabled,
+#mainContainer #maintenance-monitoring .maintenance-refresh-button.is-refreshing {
+  cursor: wait;
+  opacity: .72;
+  transform: none;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-refresh-button.is-refreshing i,
+#mainContainer #maintenance-monitoring .maintenance-refresh-button[aria-busy="true"] i {
+  animation: maintenance-refresh-spin .8s linear infinite;
+}
+
+@keyframes maintenance-refresh-spin {
+  to { transform: rotate(360deg); }
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-trigger,
+#mainContainer #maintenance-monitoring .maintenance-date-filter .filter-select {
+  min-height: 2.5rem;
+  border: 1px solid #B8C9BF;
+  border-radius: .65rem;
+  background: #FFFFFF;
+  color: #475569;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-trigger:hover,
+#mainContainer #maintenance-monitoring .maintenance-status-trigger:focus-visible,
+#mainContainer #maintenance-monitoring .maintenance-status-trigger.has-active-filter,
+#mainContainer #maintenance-monitoring .maintenance-date-filter .filter-select:hover,
+#mainContainer #maintenance-monitoring .maintenance-date-filter .filter-select:focus-visible {
+  border-color: #16A34A;
+  background: #F7FEF9;
+  color: #166534;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, .12);
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: none;
+  width: 220px;
+  max-width: calc(100vw - 2rem);
+  max-height: min(22rem, calc(100vh - 12rem));
+  overflow-y: auto;
+  z-index: 2000;
+  border: 1px solid #D9E6DE;
+  border-radius: .65rem;
+  background: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .12);
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-dropdown.is-open .maintenance-status-menu {
+  display: block;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-option {
+  display: grid;
+  grid-template-columns: 16px 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-option {
+  min-height: 2.35rem;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-option:hover,
+#mainContainer #maintenance-monitoring .maintenance-status-option:focus-visible {
+  background: #DCFCE7;
+  color: #166534;
+  outline: none;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-option[aria-selected="true"] {
+  background: #16A34A;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-option[aria-selected="true"] .maintenance-status-option-count {
+  background: rgba(255, 255, 255, .22);
+  color: #FFFFFF;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-status-trigger-count,
+#mainContainer #maintenance-monitoring .maintenance-status-option-count,
+#mainContainer #maintenance-monitoring .maintenance-filter-count {
+  border: 0;
+  background: #DCFCE7;
+  color: #166534;
+  box-shadow: none;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-details-button,
+#mainContainer #maintenance-monitoring #maintenancePagination button {
+  min-height: 2.25rem;
+  border: 1px solid #B8C9BF;
+  border-radius: .55rem;
+  background: #FFFFFF;
+  color: #166534;
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-details-button {
+  display: inline-flex;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0 auto;
+  font-size: .88rem;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-details-button:hover,
+#mainContainer #maintenance-monitoring #maintenancePagination button:hover:not(:disabled) {
+  border-color: #16A34A;
+  background: #DCFCE7;
+  color: #166534;
+  transform: translateY(-1px);
+}
+
+#mainContainer #maintenance-monitoring .maintenance-details-button:active,
+#mainContainer #maintenance-monitoring #maintenancePagination button:active:not(:disabled) {
+  transform: translateY(0);
+  background: #BBF7D0;
+}
+
+#mainContainer #maintenance-monitoring .maintenance-details-button:focus-visible,
+#mainContainer #maintenance-monitoring #maintenancePagination button:focus-visible {
+  outline: 3px solid rgba(22, 163, 74, .24);
+  outline-offset: 2px;
+}
+
+#mainContainer #maintenance-monitoring #maintenancePagination button[aria-current="page"] {
+  border-color: #16A34A;
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+#mainContainer #maintenance-monitoring #maintenancePagination button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  transform: none;
+}
+
+/* Dark theme */
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-report-tab,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-refresh-button,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-trigger,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-date-filter .filter-select,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-details-button,
+html.theme-dark #mainContainer #maintenance-monitoring #maintenancePagination button {
+  border-color: #174B35;
+  background: #0A2119;
+  color: #E6F5EC;
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-report-tab:hover,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-refresh-button:hover:not(:disabled),
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-trigger:hover,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-trigger:focus-visible,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-trigger.has-active-filter,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-date-filter .filter-select:hover,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-date-filter .filter-select:focus-visible,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-details-button:hover,
+html.theme-dark #mainContainer #maintenance-monitoring #maintenancePagination button:hover:not(:disabled) {
+  border-color: #16A36A;
+  background: #103B2B;
+  color: #E6F5EC;
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-report-tab.active,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-report-tab[aria-selected="true"],
+html.theme-dark #mainContainer #maintenance-monitoring #maintenancePagination button[aria-current="page"] {
+  border-color: #16A36A;
+  background: #16A36A;
+  color: #FFFFFF;
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-menu {
+  border-color: #174B35;
+  background: #0A2119;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-option {
+  color: #E6F5EC;
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-option:hover,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-option:focus-visible {
+  background: #103B2B;
+  color: #E6F5EC;
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-option[aria-selected="true"] {
+  background: #16A36A;
+  color: #FFFFFF;
+}
+
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-tab-count,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-filter-count,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-trigger-count,
+html.theme-dark #mainContainer #maintenance-monitoring .maintenance-status-option-count {
+  background: #103B2B;
+  color: #A7C5B4;
+}
+
+/* Last-layer theme lock for Maintenance Monitoring only. */
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab, .maintenance-refresh-button, .maintenance-status-trigger, .maintenance-date-filter .filter-select, .maintenance-details-button, #maintenancePagination button) {
+  border: 1px solid #DCE5DF !important;
+  border-radius: .65rem !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab:hover, .maintenance-refresh-button:hover:not(:disabled), .maintenance-status-trigger:hover, .maintenance-status-trigger:focus-visible, .maintenance-status-trigger.has-active-filter, .maintenance-date-filter .filter-select:hover, .maintenance-date-filter .filter-select:focus-visible, .maintenance-details-button:hover, #maintenancePagination button:hover:not(:disabled)) {
+  border-color: #16A34A !important;
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"], #maintenancePagination button[aria-current="page"]) {
+  border-color: #16A34A !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-tab-count, .maintenance-filter-count, .maintenance-status-trigger-count, .maintenance-status-option-count) {
+  border: 0 !important;
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"]) .maintenance-tab-count {
+  background: rgba(255, 255, 255, .22) !important;
+  color: #FFFFFF !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  :is(.maintenance-report-tab, .maintenance-refresh-button, .maintenance-status-trigger, .maintenance-date-filter .filter-select, .maintenance-details-button, #maintenancePagination button) {
+  border: 1px solid #174B35 !important;
+  border-radius: .65rem !important;
+  background: #0A2119 !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  :is(.maintenance-report-tab:hover, .maintenance-refresh-button:hover:not(:disabled), .maintenance-status-trigger:hover, .maintenance-status-trigger:focus-visible, .maintenance-status-trigger.has-active-filter, .maintenance-date-filter .filter-select:hover, .maintenance-date-filter .filter-select:focus-visible, .maintenance-details-button:hover, #maintenancePagination button:hover:not(:disabled)) {
+  border-color: #16A36A !important;
+  background: #103B2B !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"], #maintenancePagination button[aria-current="page"]) {
+  border-color: #16A36A !important;
+  background: #16A36A !important;
+  color: #FFFFFF !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mainContainer #maintenance-monitoring .maintenance-refresh-button i {
+    animation-duration: 1.8s;
+  }
+  #mainContainer #maintenance-monitoring button,
+  #mainContainer #maintenance-monitoring .filter-select {
+    transition: none;
+  }
+}
+
+/* Keep horizontal table overflow local; let the page handle vertical scrolling. */
+#mainContainer #maintenance-monitoring .maintenance-table-scroll {
+  max-height: none;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  overscroll-behavior: auto;
+  scrollbar-gutter: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Final Maintenance-only cascade fix: this page loads after all inline styles. */
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab, .maintenance-refresh-button, .maintenance-status-trigger, .maintenance-date-filter .filter-select, .maintenance-search-clear, .maintenance-details-button, #maintenancePagination button) {
+  height: var(--maintenance-button-height) !important;
+  min-height: var(--maintenance-button-height) !important;
+  border: 1px solid #DCE5DF !important;
+  border-radius: .65rem !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab:hover, .maintenance-refresh-button:hover:not(:disabled), .maintenance-status-trigger:hover, .maintenance-status-trigger:focus-visible, .maintenance-status-trigger.has-active-filter, .maintenance-date-filter .filter-select:hover, .maintenance-date-filter .filter-select:focus-visible, .maintenance-search-clear:hover, .maintenance-details-button:hover, #maintenancePagination button:hover:not(:disabled)) {
+  border-color: #16A34A !important;
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"], #maintenancePagination button[aria-current="page"]) {
+  border-color: #16A34A !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"]) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"]) > span,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"]) .maintenance-tab-count {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-details-button i,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-details-button svg {
+  color: #166534 !important;
+  -webkit-text-fill-color: #166534 !important;
+  opacity: 1 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-refresh-button i,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-trigger i,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-chevron {
+  color: #166534 !important;
+  opacity: 1 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-menu {
+  border-color: #DCE5DF !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .10) !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-option {
+  background: #FFFFFF !important;
+  color: #475569 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-option:hover,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-option:focus-visible {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-option[aria-selected="true"] {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  :is(.maintenance-report-tab, .maintenance-refresh-button, .maintenance-status-trigger, .maintenance-date-filter .filter-select, .maintenance-search-clear, .maintenance-details-button, #maintenancePagination button) {
+  height: var(--maintenance-button-height) !important;
+  min-height: var(--maintenance-button-height) !important;
+  border: 1px solid #174B35 !important;
+  border-radius: .65rem !important;
+  background: #0A2119 !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  :is(.maintenance-report-tab.active, .maintenance-report-tab[aria-selected="true"], #maintenancePagination button[aria-current="page"]) {
+  border-color: #16A36A !important;
+  background: #16A36A !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* Keep dark mode on the same Maintenance Monitoring layout as light mode. */
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring {
+  box-sizing: border-box;
+  margin-top: .15rem;
+  padding: 1.5rem !important;
+  border: 1px solid #174B35 !important;
+  border-radius: 20px !important;
+  background: #0D2B20 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 8px 24px rgba(0, 0, 0, .12) !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-heading {
+  align-items: center;
+  gap: 1rem;
+  padding: .25rem 0 1.15rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid #174B35;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-kicker {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-actions {
+  gap: .65rem;
+  padding-top: 0;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-updated-label {
+  font-size: .75rem;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .table-header {
+  margin-bottom: 1rem;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .filter-toolbar.system-filter-row {
+  grid-template-columns: minmax(15rem, 1.2fr) minmax(25rem, 2fr) minmax(10rem, .7fr);
+  gap: .75rem;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-search-box {
+  min-height: 2.5rem;
+  padding: 0 .85rem;
+  border-radius: 14px;
+  background: #0A2119 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-search-box input {
+  font-size: .84rem;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-date-filter {
+  gap: .35rem;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-date-filter .filter-select {
+  min-height: 2.5rem;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+/* Final dark dropdown palette: keep the popup aligned with the teal table shell. */
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-menu {
+  border-color: #174B35 !important;
+  background: #0A2119 !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .32) !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger {
+  border-color: #174B35 !important;
+  background: #0A2119 !important;
+  color: #D8EEE1 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger:hover,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger:focus-visible,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger.has-active-filter {
+  border-color: #2A6852 !important;
+  background: #103B2B !important;
+  color: #E6F5EC !important;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, .10) !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option {
+  background: transparent !important;
+  color: #D8EEE1 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:hover,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:focus-visible {
+  background: #103B2B !important;
+  color: #E6F5EC !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] {
+  background: #153D30 !important;
+  color: #A7F3D0 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] .maintenance-status-option-count,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger-count {
+  background: #1B4A3A !important;
+  color: #D1FAE5 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-check,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-chevron,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger > i:first-child {
+  color: #8DE4C0 !important;
+}
+
+/* Keep the open dropdown visually plain and flat. */
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-menu {
+  border: 1px solid #174B35 !important;
+  background: #0A2119 !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option {
+  border: 0 !important;
+  background: #0A2119 !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:hover,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:focus-visible,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] {
+  background: #174B35 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-count,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger-count {
+  border: 0 !important;
+  background: #174B35 !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+}
+
+/* Exact Maintenance status-dropdown palette (plain, no gradients or mixed greens). */
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-menu,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option {
+  border-color: #174B35 !important;
+  background: #0D2B20 !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:hover,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:focus-visible {
+  background: #123829 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] {
+  background: #174B35 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-count,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger-count {
+  background: #174B35 !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-check,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-chevron,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger > i:first-child {
+  color: #E6F5EC !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll {
+  border: 1px solid #174B35 !important;
+  border-radius: 16px;
+  background: #0A2119;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table thead th {
+  padding: .75rem .75rem !important;
+  border: 0 !important;
+  background: #0C3525 !important;
+  color: #A7C5B4 !important;
+  font-size: .68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table tbody td {
+  padding: .95rem .75rem !important;
+  border-top: 1px solid #174B35 !important;
+  border-bottom: 1px solid #174B35 !important;
+  background: #0D2B20 !important;
+  color: #E6F5EC !important;
+  vertical-align: middle !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table tbody tr:nth-child(even) td {
+  background: #0C281D !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table tbody tr:hover td {
+  background: #123B2B !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table tbody td:first-child {
+  border-left: 1px solid #174B35 !important;
+  border-radius: 12px 0 0 12px;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table tbody td:last-child {
+  border-right: 1px solid #174B35 !important;
+  border-radius: 0 12px 12px 0;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-equipment-name {
+  color: #4ADE80 !important;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-equipment-id {
+  border-color: #1E6B4E;
+  background: #0B3A2A;
+  color: #D1FAE5;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-issue-title {
+  border-color: #174B35;
+  background: #123B2B;
+  color: #D1FAE5 !important;
+  font-weight: 600;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-issue-description,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter-email,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-equipment-location {
+  color: #A7C5B4 !important;
+  font-size: .75rem;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter-name {
+  color: #E6F5EC !important;
+  font-weight: 600;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-width: 12rem;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-footer {
+  margin-top: 1rem;
+  padding: 1rem .25rem 0;
+  border-top-color: #174B35;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring #maintenancePagination button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring {
+    padding: 1rem !important;
+    border-radius: 16px !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring {
+    padding: .75rem !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .filter-toolbar.system-filter-row {
+    gap: .6rem;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-search-controls,
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-search-box,
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-date-filter {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Final status dropdown polish: uniform surfaces and clean label rendering. */
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-menu {
+  border: 1px solid #1B4A3A !important;
+  background: #0D2B20 !important;
+  background-image: none !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger {
+  border-radius: 12px !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-prefix,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-selection {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-menu {
+  padding: 6px !important;
+  border-radius: 12px !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option {
+  min-height: 40px !important;
+  margin: 2px 0 !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: #D8EEE1 !important;
+  box-shadow: none !important;
+  transition: background-color .14s ease, color .14s ease !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-label {
+  display: block !important;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  line-height: 1.25;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:hover,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option:focus-visible {
+  background: #123829 !important;
+  color: #FFFFFF !important;
+  outline: none !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] {
+  background: #174B35 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-count,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #1B4A3A !important;
+  color: #E6F5EC !important;
+  box-shadow: none !important;
+  font-weight: 700;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-dot {
+  width: 8px;
+  height: 8px;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .status-dot-all { background: #70D9B3 !important; }
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .status-dot-pending { background: #F2B84B !important; }
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .status-dot-in-progress { background: #62B6E8 !important; }
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .status-dot-resolved { background: #5CCB8A !important; }
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .status-dot-rejected { background: #E87979 !important; }
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-option-check,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-chevron,
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring
+  .maintenance-status-trigger > i:first-child {
+  color: #A7DCC3 !important;
+}
+
+/* Match the clean light dropdown shown in the Maintenance Monitoring reference. */
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-trigger,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-menu {
+  border: 1px solid #E2E8E4 !important;
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #334155 !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .10) !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-trigger {
+  border-radius: 12px !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-prefix,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-selection {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-menu {
+  padding: 6px !important;
+  border-radius: 12px !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option {
+  min-height: 40px !important;
+  margin: 2px 0 !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+  transition: background-color .14s ease, color .14s ease !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option-label {
+  display: block !important;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  line-height: 1.25;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option:hover,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option:focus-visible {
+  background: #F1F8F3 !important;
+  color: #166534 !important;
+  outline: none !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option-count,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-trigger-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  box-shadow: none !important;
+  font-weight: 700;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] .maintenance-status-option-count {
+  background: rgba(255, 255, 255, .22) !important;
+  color: #FFFFFF !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .status-dot-all { background: #94A3B8 !important; }
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .status-dot-pending { background: #F59E0B !important; }
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .status-dot-in-progress { background: #0EA5E9 !important; }
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .status-dot-resolved { background: #16A34A !important; }
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .status-dot-rejected { background: #DC2626 !important; }
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option-check,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-chevron,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-trigger > i:first-child {
+  color: #15803D !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring
+  .maintenance-status-option[aria-selected="true"] .maintenance-status-option-check {
+  color: #FFFFFF !important;
+}
+
+/* Readable Service Desk typography without changing its theme palette. */
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-list-kicker, .maintenance-updated-label) {
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-report-tab, .maintenance-search-box input, .maintenance-status-trigger, .maintenance-status-option, .maintenance-date-filter, .maintenance-date-filter .filter-select) {
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-tab-count, .maintenance-status-trigger-count, .maintenance-status-option-count) {
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring table thead th,
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring table tbody td::before {
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table thead th {
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring table tbody td {
+  font-size: .75rem !important;
+  font-weight: 500 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-equipment-name, .maintenance-reporter-name) {
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-equipment-id, .maintenance-equipment-location, .maintenance-issue-title, .maintenance-issue-description, .maintenance-reporter-email, .maintenance-reported-date time, .maintenance-date-label, .maintenance-time-label) {
+  font-size: .75rem !important;
+  font-weight: 500 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-issue-title, .maintenance-issue-description) {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  -webkit-line-clamp: unset !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .status-badge {
+  max-width: 100%;
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-table-footer, #maintenancePagination) {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-table-footer {
+  padding-right: 0;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(#maintenancePaginationInfo, #maintenancePagination, #maintenancePagination button) {
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+    :is(.maintenance-list-kicker, .maintenance-updated-label, table thead th, table tbody td::before, #maintenancePaginationInfo, #maintenancePagination, #maintenancePagination button) {
+    font-size: .875rem !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring table thead th {
+    font-size: .875rem !important;
+  }
+
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+    :is(.maintenance-report-tab, .maintenance-search-box input, .maintenance-status-trigger, .maintenance-status-option, .maintenance-date-filter, .maintenance-date-filter .filter-select) {
+    font-size: 15px !important;
+  }
+
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+    :is(.maintenance-tab-count, .maintenance-status-trigger-count, .maintenance-status-option-count, .maintenance-equipment-id, .maintenance-equipment-location, .maintenance-issue-title, .maintenance-issue-description, .maintenance-reporter-email, .maintenance-reported-date time, .maintenance-date-label, .maintenance-time-label, .status-badge) {
+    font-size: .875rem !important;
+  }
+
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+    :is(.maintenance-equipment-name, .maintenance-reporter-name) {
+    font-size: 1rem !important;
+  }
+}
+
+@media (min-width: 900px) {
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring table {
+    min-width: 60rem;
+    table-layout: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-updated-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-table-footer {
+    align-items: flex-start;
+  }
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-equipment-item {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: .2rem;
+  cursor: help;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-equipment-item:focus-visible {
+  border-radius: .25rem;
+  outline: 2px solid #34D399;
+  outline-offset: 3px;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-equipment-location-tooltip[popover] {
+  position: fixed;
+  inset: auto;
+  z-index: 9999;
+  box-sizing: border-box;
+  max-width: calc(100vw - 1rem);
+  margin: 0;
+  padding: .45rem .7rem;
+  border: 1px solid #34D399;
+  border-radius: .6rem;
+  background: #04281B;
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s ease;
+  pointer-events: none;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-equipment-item:hover .maintenance-equipment-location-tooltip, .maintenance-equipment-item:focus-visible .maintenance-equipment-location-tooltip, .maintenance-equipment-location-tooltip.is-visible) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring {
+    margin-top: .15rem;
+    padding: 0 !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-heading,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-list-heading {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label actions"
+      "tabs tabs";
+    align-items: center !important;
+    gap: .55rem .6rem;
+    padding: 0 0 .65rem;
+    margin-bottom: .7rem;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-heading > div:first-child,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-list-heading > div:first-child {
+    grid-area: label;
+    min-width: 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-kicker,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-list-kicker {
+    margin: 0;
+    font-size: .64rem !important;
+    letter-spacing: .12em;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-list-actions,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-list-actions {
+    grid-area: actions;
+    width: auto;
+    justify-content: flex-end;
+    gap: .35rem;
+    padding: 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-updated-label,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-updated-label {
+    font-size: .62rem !important;
+    white-space: nowrap;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-refresh-button,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-refresh-button {
+    width: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-radius: .6rem;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-report-tabs,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-report-tabs {
+    grid-area: tabs;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: .45rem;
+    overflow: visible;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-report-tab,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-report-tab {
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: .35rem .4rem;
+    gap: .3rem;
+    border-radius: .65rem;
+    font-size: .72rem !important;
+    white-space: nowrap;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-tab-count,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-tab-count {
+    min-width: 1.15rem;
+    min-height: 1.15rem;
+    font-size: .62rem !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .table-header,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .table-header {
+    margin-bottom: .55rem;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .filter-toolbar.system-filter-row,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .filter-toolbar.system-filter-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: end;
+    justify-content: stretch;
+    gap: .5rem;
+    width: 100%;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-search-controls,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-search-controls {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-search-box,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-search-box {
+    width: 100% !important;
+    max-width: none;
+    min-width: 0;
+    min-height: 2.5rem;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-status-dropdown,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-dropdown,
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-date-filter,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-date-filter {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-status-trigger,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-status-trigger,
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-date-filter .filter-select,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-date-filter .filter-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    box-sizing: border-box;
+    font-size: .72rem !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    scrollbar-gutter: auto;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table {
+    display: block !important;
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: auto;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table thead,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table thead {
+    display: none !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody {
+    display: grid !important;
+    gap: .55rem;
+    width: 100%;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody tr,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: .2rem;
+    border: 1px solid;
+    border-radius: .85rem;
+    box-sizing: border-box;
+    box-shadow: none !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody tr {
+    border-color: #174B35;
+    background: #0D2B20 !important;
+  }
+
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody tr {
+    border-color: #D7E5DA;
+    background: #FFFFFF !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    grid-column: auto;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: .5rem .55rem !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(148, 163, 184, .14) !important;
+    background: transparent !important;
+    font-size: .7rem !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-align: left !important;
+    vertical-align: top !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td:nth-child(1),
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td:nth-child(1),
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td:nth-child(2),
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td:nth-child(2),
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td:nth-child(3),
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td::before,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td::before {
+    margin-bottom: .2rem;
+    font-size: .56rem !important;
+    line-height: 1.2;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td[colspan],
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td[colspan] {
+    display: block !important;
+    grid-column: 1 / -1;
+    text-align: center !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-scroll table tbody td[colspan]::before,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-scroll table tbody td[colspan]::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-reporter {
+    gap: .4rem;
+    min-width: 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter-copy,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-reporter-copy {
+    min-width: 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter-email,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-reporter-email {
+    font-size: .62rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-issue-description,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-issue-description {
+    font-size: .67rem !important;
+    line-height: 1.35;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reported-date time,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-reported-date time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .08rem;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-table-footer,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-table-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    margin-top: .5rem;
+    padding: .5rem 0 0;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring #maintenancePagination,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring #maintenancePagination {
+    width: auto;
+    justify-content: flex-end;
+    gap: .25rem !important;
+  }
+
+  html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring #maintenancePagination button,
+  html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring #maintenancePagination button {
+    min-width: 1.85rem;
+    min-height: 1.85rem;
+    height: 1.85rem;
+    padding: 0 .45rem !important;
+    font-size: .68rem !important;
+  }
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-details-button {
+  box-sizing: border-box;
+  width: auto !important;
+  min-width: 3.5rem !important;
+  height: 2.25rem !important;
+  min-height: 2.25rem !important;
+  margin: 0 auto !important;
+  padding: 0 .55rem !important;
+  font-size: .75rem !important;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (min-width: 901px) {
+  #mainContainer #maintenance-monitoring .maintenance-table-scroll table {
+    table-layout: fixed !important;
+  }
+
+  #mainContainer #maintenance-monitoring .maintenance-table-scroll :is(th, td):nth-child(1) { width: 30% !important; }
+  #mainContainer #maintenance-monitoring .maintenance-table-scroll :is(th, td):nth-child(2) { width: 26% !important; }
+  #mainContainer #maintenance-monitoring .maintenance-table-scroll :is(th, td):nth-child(3) { width: 18% !important; }
+  #mainContainer #maintenance-monitoring .maintenance-table-scroll :is(th, td):nth-child(4) { width: 16% !important; }
+  #mainContainer #maintenance-monitoring .maintenance-table-scroll :is(th, td):nth-child(5) { width: 10% !important; }
+}
+
+#mainContainer #maintenance-monitoring .maintenance-report-row:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: -2px;
+}
+
+@media (max-width: 640px) {
+  html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-details-button {
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal {
+    padding: .5rem !important;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-details-card {
+    width: 100% !important;
+    max-height: calc(100vh - 1rem) !important;
+    max-height: calc(100dvh - 1rem) !important;
+    border-radius: 1rem;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-details-header {
+    padding: .8rem .9rem;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-details-body {
+    max-height: calc(100vh - 9rem) !important;
+    max-height: calc(100dvh - 9rem) !important;
+    padding: .7rem;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-detail-item {
+    padding: .7rem .75rem;
+    background-image: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-detail-item span {
+    margin-bottom: .25rem;
+    font-size: .7rem;
+    letter-spacing: .06em;
+    line-height: 1.25;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-detail-item strong {
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-details-footer {
+    padding: .65rem .9rem .75rem;
+  }
+
+  :is(
+    html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark,
+    html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light
+  ) #maintenanceDetailsModal .maintenance-details-close-button {
+    min-height: 2.5rem;
+    padding: .45rem 1rem;
+  }
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-issue-title {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: .2rem .45rem;
+  border: 1px solid #1E6B4E;
+  border-radius: .4rem;
+  background: #0B3A2A !important;
+  color: #D1FAE5 !important;
+}
+
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-issue-title {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: .2rem .45rem;
+  border: 1px solid #D7E5DA;
+  border-radius: .4rem;
+  background: #F0FDF4 !important;
+  color: #166534 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-issue-description {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring
+  :is(.maintenance-reporter-name, .maintenance-reporter-email) {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-reporter {
+  min-width: 0 !important;
+}
+
+html.theme-dark body.app-shell.admin-dashboard-page #mainContainer.theme-dark #maintenance-monitoring .maintenance-reporter-copy,
+html.theme-light body.app-shell.admin-dashboard-page #mainContainer.theme-light #maintenance-monitoring .maintenance-reporter-copy {
+  min-width: 0 !important;
+  max-width: 100%;
+  flex: 1 1 0%;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .status-badge {
+  max-width: 100%;
+  white-space: nowrap !important;
+  word-break: keep-all;
+}
+
+html body.app-shell.admin-dashboard-page #mainContainer #maintenance-monitoring .maintenance-equipment-item .maintenance-equipment-id {
+  align-self: flex-start;
+  padding: .12rem .38rem !important;
+  font-size: .68rem !important;
+  line-height: 1.2;
+}
